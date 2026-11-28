@@ -159,53 +159,46 @@
     </div>
     <div class="resume-next-bar" id="resumeNextBar" hidden aria-label="上次保存的下一步"></div>
 
-    <section class="section" id="homeVideosPreview">
+    <section class="section" id="videos">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 id="homeVideosTitle">热门实战视频快览</h2>
-            <p class="section-lead">精选当前热度最高的 6 条实测攻略，点击卡片原位播放；想无限下滑刷完整信息流请进入独立视频库。</p>
+            <h2>70 条高流量实战视频库（站内直接播放）</h2>
+            <p class="section-lead">按实时热度算法自动排位。点击卡片中心播放键直接在卡片内原位播放并支持全屏，点击底部按钮可开启影院大屏与评论侧栏。</p>
             <div class="cloud-status-line tabular" id="videoCloudStatus"></div>
           </div>
-          <a href="./videos/" class="btn-primary" id="homeOpenFeedBtn">进入完整无限滚动视频流 &#8594;</a>
+          <div class="controls-row">
+            <input type="search" class="video-search-input" id="videoSearchInput" placeholder="实时筛选视频关键词（如 789987 / Thrax / glitch）..." aria-label="实时搜索视频">
+            <div class="segmented" role="tablist" aria-label="筛选视频分类" id="videoCatTabs">
+              <button type="button" role="tab" aria-selected="true" data-vcat="all">全部 70 条</button>
+              <button type="button" role="tab" aria-selected="false" data-vcat="starter">开荒避坑</button>
+              <button type="button" role="tab" aria-selected="false" data-vcat="money">赚钱劫案</button>
+              <button type="button" role="tab" aria-selected="false" data-vcat="weapons">武器地堡</button>
+              <button type="button" role="tab" aria-selected="false" data-vcat="vehicles">超跑改装</button>
+              <button type="button" role="tab" aria-selected="false" data-vcat="easter">隐藏彩蛋</button>
+              <button type="button" role="tab" aria-selected="false" data-vcat="cheats">作弊与100%</button>
+            </div>
+            <select class="sort-select" id="videoSortSelect" aria-label="视频排序方式">
+              <option value="heat">按实时热度排序</option>
+              <option value="views">按播放量排序</option>
+              <option value="newest">按最新收录排序</option>
+            </select>
+          </div>
+        </div>
+        <div class="my-chapter-bar" id="myChapterBar" aria-label="按当前游玩章节个性化推荐">
+          <span class="my-chapter-label" id="myChapterLabel">🎯 我当前玩到：</span>
+          <div class="segmented" role="tablist" aria-label="选择当前章节" id="myChapterTabs">
+            <button type="button" role="tab" aria-selected="true" data-my-ch="0">全章节推荐</button>
+            <button type="button" role="tab" aria-selected="false" data-my-ch="1">第 1 章 · 群岛开荒</button>
+            <button type="button" role="tab" aria-selected="false" data-my-ch="2">第 2 章 · 格尔霍恩</button>
+            <button type="button" role="tab" aria-selected="false" data-my-ch="3">第 3 章 · 罪恶都市</button>
+            <button type="button" role="tab" aria-selected="false" data-my-ch="4">第 4 章 · 大型金库</button>
+            <button type="button" role="tab" aria-selected="false" data-my-ch="5">第 5 章 · 100% 冲刺</button>
+          </div>
+          <span class="my-chapter-hint" id="myChapterHint">选择后自动联动优先视频、扫荡清单与劫案计算器</span>
         </div>
         <div class="video-grid" id="videoGrid"></div>
-        <div class="home-quick-foot">
-          <span style="font-size:var(--text-sm); color:var(--text-muted);">顶部每个菜单均为独立专题页面，切换更轻快、专注不串屏。</span>
-          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-            <a href="./mechanics/" class="btn-secondary">直达 8 组门禁密码板 &#8594;</a>
-            <a href="./videos/" class="btn-primary">打开完整视频信息流 &#8594;</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="sponsor">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>主机装备推荐与原生赞助席位</h2>
-            <p class="section-lead">无弹窗商业化示范：通过场景化硬件联盟导购与首页轮播原生赞助位，为开源攻略站建立可持续收入。</p>
-          </div>
-          <button type="button" class="btn-secondary" id="sponsorActionBtn">复制商业合作说明</button>
-        </div>
-        <div class="sponsor-grid">
-          <div class="sponsor-item">
-            <div class="sponsor-kicker">主机扩容 / 联盟导购位</div>
-            <h3>PS5 2TB PCIe 4.0 散热片固态硬盘</h3>
-            <p>《GTA 6》本体与后续线上更新容量庞大，高速读写显著缩短双主角无缝切换与重启载入耗时。</p>
-          </div>
-          <div class="sponsor-item">
-            <div class="sponsor-kicker">操控升级 / 联盟导购位</div>
-            <h3>DualSense Edge 精英背键手柄</h3>
-            <p>将聚焦模式 L3+R3 与双人传袋快捷键映射至背键，高强度金库火拼与超跑漂移操作更稳。</p>
-          </div>
-          <div class="sponsor-item">
-            <div class="sponsor-kicker">原生品牌赞助位 / 开放排期</div>
-            <h3>主机联机加速器与 4K OLED 专题位</h3>
-            <p>面向加速器、显示设备与游戏外设品牌开放首页焦点轮播与页底原生位，零遮挡广告保证口碑。</p>
-          </div>
-        </div>
+        <div class="load-more-wrap" id="videoLoadMoreWrap"></div>
       </div>
     </section>
   </main>

@@ -1,5 +1,6 @@
 const CURRENT_PAGE = (document.body && document.body.dataset.page) || 'home';
 const BASE_PATH = (document.body && document.body.dataset.base) || '.';
+const IS_VIDEO_FEED_PAGE = (CURRENT_PAGE === 'videos' || CURRENT_PAGE === 'home');
 function withBase(p) {
   if (!p || /^(https?:|#|\/|mailto:|data:)/.test(p)) return p;
   const clean = p.replace(/^\.\//, '');
@@ -277,7 +278,7 @@ function formatViews(n) {
 
 const state = {
   lang: detectDefaultLang(),
-  heroSort: 'heat', heroIndex: 0, videoCat: 'all', videoSort: 'heat', videoQuery: '', videoLimit: CURRENT_PAGE === 'videos' ? 18 : 6,
+  heroSort: 'heat', heroIndex: 0, videoCat: 'all', videoSort: 'heat', videoQuery: '', videoLimit: IS_VIDEO_FEED_PAGE ? 18 : 6,
   cloudUpdatedAt: '',
   member: loadStore('vc_member_session', null),
   profile: loadStore('vc_player_profile', { handle: '', gameId: '', platform: 'PS5', avatarColor: '#F5B041', myChapter: 0 }),
@@ -686,7 +687,7 @@ function updateInfiniteFeedFooter(fullList) {
   if (!wrap) return;
   if (videoInfiniteObserver) { videoInfiniteObserver.disconnect(); videoInfiniteObserver = null; }
   const en = isEn();
-  if (CURRENT_PAGE !== 'videos') {
+  if (!IS_VIDEO_FEED_PAGE) {
     wrap.innerHTML = '';
     return;
   }
@@ -714,7 +715,7 @@ function updateInfiniteFeedFooter(fullList) {
 }
 function appendNextVideoBatch() {
   const grid = document.getElementById('videoGrid');
-  if (!grid || CURRENT_PAGE !== 'videos') return;
+  if (!grid || !IS_VIDEO_FEED_PAGE) return;
   const fullList = getFilteredVideos();
   if (videoRenderedCount >= fullList.length) { updateInfiniteFeedFooter(fullList); return; }
   const batchSize = 18;
@@ -731,7 +732,7 @@ function renderVideos() {
   const grid = document.getElementById('videoGrid');
   if (!grid) return;
   const fullList = getFilteredVideos();
-  const limit = CURRENT_PAGE === 'videos' ? Math.max(18, state.videoLimit) : 6;
+  const limit = IS_VIDEO_FEED_PAGE ? Math.max(18, state.videoLimit) : 6;
   const visible = fullList.slice(0, limit);
   const en = isEn();
   if (!visible.length) {
@@ -1496,7 +1497,7 @@ async function loadCloudVideos() {
     if (added > 0 || state.cloudUpdatedAt) {
       syncDynamicVideoCounts();
       renderHero();
-      if (CURRENT_PAGE === 'videos' && document.querySelector('#videoGrid iframe')) {
+      if (IS_VIDEO_FEED_PAGE && document.querySelector('#videoGrid iframe')) {
         updateInfiniteFeedFooter(getFilteredVideos());
       } else {
         renderVideos();
