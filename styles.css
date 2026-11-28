@@ -101,6 +101,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pulse-tag-gold { color: var(--accent-gold); }
 .pulse-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 42ch; }
 .pulse-actions { display: flex; align-items: center; gap: 1.1rem; flex-shrink: 0; }
+.resume-next-bar { background-color: rgba(46, 196, 182, 0.1); border-bottom: 1px solid rgba(46, 196, 182, 0.35); }
+.resume-next-bar[hidden] { display: none; }
+.resume-next-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 0.6rem; padding-bottom: 0.6rem; flex-wrap: wrap; font-size: var(--text-sm); color: var(--text-primary); }
 
 .section { padding: clamp(3.75rem, 6.5vw, 5.75rem) 0; border-bottom: 1px solid var(--hairline); }
 .section-alt { background-color: var(--bg-surface); }

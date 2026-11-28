@@ -212,9 +212,9 @@ const CHECKLIST_ITEMS = [
 ];
 
 const DEFAULT_POSTS = [
-  { id: 'p-1', title: '实测：第 2 章优先做 UFO 2314 设施营救，永久三维加成太香了', author: '@PortGellhornScout', category: '隐藏彩蛋', upvotes: 268, videoUrl: 'https://www.youtube.com/watch?v=jiOwGho58To', body: '第 2 章晚上先去 Starlet Motel 东侧看一眼 UFO 拿奖杯，接着直接去南部研究设施按 2314 救出外星人。血量、体力和聚焦条上限全部永久上涨。' },
-  { id: 'p-2', title: '双人抢劫零损耗：十字键右+圆圈传袋，一人引警一人找 Yasmani', author: '@ViceHeistPro', category: '赚钱路线', upvotes: 204, videoUrl: 'https://www.youtube.com/watch?v=N_yUb7vc5mY', body: '开厢式货车能装 8 袋，背满 2 袋跑不掉时按十字键右再按圆圈（Xbox 按 B）直接传给搭档，让搭档去小古巴找 Yasmani 卖珠宝和标记钞票。' },
-  { id: 'p-3', title: '避坑提醒：第 1 章结束任务 Tourist Trap 前把旧宅和现金清空', author: '@LeonidaStarter', category: '开荒避坑', upvotes: 179, videoUrl: 'https://www.youtube.com/watch?v=CiHuzgwaWYw', body: '刚进 Key Lento 时没开 BuckMe 银行一定要把现金藏在 Jason 卧室松动地板里，打 Tourist Trap 前把钱存进账户并领完门口信箱赏金。' }
+  { id: 'p-1', isEditorial: true, title: '实测：第 2 章优先做 UFO 2314 设施营救，永久三维加成太香了', author: '@PortGellhornScout', category: '隐藏彩蛋', upvotes: 268, videoUrl: 'https://www.youtube.com/watch?v=jiOwGho58To', body: '第 2 章晚上先去 Starlet Motel 东侧看一眼 UFO 拿奖杯，接着直接去南部研究设施按 2314 救出外星人。血量、体力和聚焦条上限全部永久上涨。' },
+  { id: 'p-2', isEditorial: true, title: '双人抢劫零损耗：十字键右+圆圈传袋，一人引警一人找 Yasmani', author: '@ViceHeistPro', category: '赚钱路线', upvotes: 204, videoUrl: 'https://www.youtube.com/watch?v=N_yUb7vc5mY', body: '开厢式货车能装 8 袋，背满 2 袋跑不掉时按十字键右再按圆圈（Xbox 按 B）直接传给搭档，让搭档去小古巴找 Yasmani 卖珠宝和标记钞票。' },
+  { id: 'p-3', isEditorial: true, title: '避坑提醒：第 1 章结束任务 Tourist Trap 前把旧宅和现金清空', author: '@LeonidaStarter', category: '开荒避坑', upvotes: 179, videoUrl: 'https://www.youtube.com/watch?v=CiHuzgwaWYw', body: '刚进 Key Lento 时没开 BuckMe 银行一定要把现金藏在 Jason 卧室松动地板里，打 Tourist Trap 前把钱存进账户并领完门口信箱赏金。' }
 ];
 
 const DEFAULT_FRIENDS = [
@@ -428,7 +428,7 @@ function updateSocialCountersAndPulse() {
   if (liveStat) {
     const chCount = (state.chatMessages[state.chatChannel] || []).length;
     const chLbl = en ? (EN.ui.chatChannels[state.chatChannel] || state.chatChannel) : state.chatChannel;
-    liveStat.textContent = en ? `${chLbl} · ${chCount} messages · Auto-syncs every 10s` : `${chLbl} · 共 ${chCount} 条实时对话 · 每 10 秒云端自动刷新`;
+    liveStat.textContent = en ? `${chLbl} · ${chCount} messages · Auto-syncs every 20s` : `${chLbl} · 共 ${chCount} 条实时对话 · 每 20 秒云端自动刷新`;
   }
   const chatPrev = document.getElementById('pulseChatPreview');
   if (chatPrev && latestMsg) {
@@ -453,20 +453,40 @@ function jumpToLounge(tab, focusChat) {
   if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   if (focusChat) setTimeout(() => { const inp = document.getElementById('chatTextInput'); if (inp) inp.focus(); }, 360);
 }
+function renderResumeNextBar() {
+  const bar = document.getElementById('resumeNextBar'); if (!bar) return;
+  const saved = loadStore('vc_next_step', null);
+  if (!saved || !saved.label) { bar.hidden = true; bar.innerHTML = ''; return; }
+  const en = isEn();
+  const href = saved.href || '#mechanics';
+  bar.hidden = false;
+  bar.innerHTML = `<div class="container resume-next-inner"><div class="resume-next-copy"><span class="pulse-tag pulse-tag-gold">${en ? 'Resume Next' : '接着上次'}</span><span>${escapeHtml(saved.label)}</span></div><div class="resume-next-actions"><a href="${escapeHtml(href)}" class="text-action-btn" style="color:var(--accent-teal); font-weight:700;">${en ? 'Open Step →' : '直达这一步 →'}</a><button type="button" class="text-action-btn" data-clear-next-step="1">${en ? 'Done / Clear' : '已完成 · 清除'}</button></div></div>`;
+}
 function renderCodeVaultVerify() {
   const en = isEn();
   document.querySelectorAll('#codeVaultStrip .code-vault-cell').forEach((cell, idx) => {
-    const key = 'verify:code-' + idx;
+    const codeId = cell.dataset.codeId || ('code-' + idx);
+    const key = 'verify:' + codeId;
+    const detailLink = cell.querySelector('a[data-detail-slug]');
+    if (detailLink) {
+      const slug = detailLink.dataset.detailSlug;
+      const hash = (detailLink.getAttribute('href') || '').includes('#') ? '#' + (detailLink.getAttribute('href') || '').split('#')[1] : '';
+      detailLink.setAttribute('href', `./${en ? 'en' : 'zh'}/codes/${slug}/${hash}`);
+      detailLink.textContent = en ? 'Full Guide →' : '完整图文详情 →';
+    }
     let bar = cell.querySelector('.verify-bar');
     if (!bar) { bar = document.createElement('div'); bar.className = 'verify-bar'; cell.appendChild(bar); }
     const bag = state.reactions[key] || {};
     const okN = Number(bag.like || 0), noN = Number(bag.fire || 0);
     const okAct = Boolean(state.myReactions[key + ':like']), noAct = Boolean(state.myReactions[key + ':fire']);
-    bar.innerHTML = `<button type="button" class="verify-btn tabular${okAct ? ' active-ok' : ''}" data-verify-key="${key}" data-verify-type="like">✅ ${en ? 'Works' : '仍有效'}${okN ? ' ' + okN : ''}</button><button type="button" class="verify-btn tabular${noAct ? ' active-no' : ''}" data-verify-key="${key}" data-verify-type="fire">❌ ${en ? 'Patched' : '已失效'}${noN ? ' ' + noN : ''}</button>`;
+    const nextLbl = cell.dataset.nextLabel || (cell.querySelector('.code-vault-region') || {}).textContent || codeId;
+    const rawHref = cell.dataset.nextHref || '#mechanics';
+    const nextHref = en ? rawHref.replace('./zh/', './en/') : rawHref;
+    bar.innerHTML = `<button type="button" class="verify-btn tabular${okAct ? ' active-ok' : ''}" data-verify-key="${key}" data-verify-type="like">✅ ${en ? 'Works' : '仍有效'}${okN ? ' ' + okN : ''}</button><button type="button" class="verify-btn tabular${noAct ? ' active-no' : ''}" data-verify-key="${key}" data-verify-type="fire">❌ ${en ? 'Patched' : '已失效'}${noN ? ' ' + noN : ''}</button><button type="button" class="verify-btn" data-save-next-label="${escapeHtml(nextLbl)}" data-save-next-href="${escapeHtml(nextHref)}">📌 ${en ? 'Save Next' : '下次接着做'}</button>`;
   });
 }
 function renderAll() {
-  applyStaticI18n(); syncIdentityUI(); updateSocialCloudBadge(); renderHero(); renderVideos(); renderSweep(); renderCalculator();
+  applyStaticI18n(); syncIdentityUI(); updateSocialCloudBadge(); renderResumeNextBar(); renderHero(); renderVideos(); renderSweep(); renderCalculator();
   renderRegions(); renderCodeVaultVerify(); renderMechanics(); renderArsenal(); renderChapter(); renderChecklist();
   renderCommunity(); renderFriends(); renderChat(); updateSocialCountersAndPulse();
   if (state.activeVideoId) openVideoPlayer(state.activeVideoId);
@@ -629,7 +649,7 @@ function renderVideos() {
     const cmtLbl = en ? EN.ui.commentsBtn : '评论';
     const shareLbl = en ? EN.ui.shareBtn : '分享';
     const chTag = raw.chMatch ? `<span class="chapter-match-tag">${en ? 'Ch.' + state.myChapter + ' Pick' : '适配第' + state.myChapter + '章'}</span>` : '';
-    return `<article class="video-item" id="video-${v.id}"><div class="video-media-slot" id="slot-${v.id}"><button type="button" class="video-cover-btn" data-inline-play="${v.id}" aria-label="${en ? 'Play inline ' : '当前卡片直接播放 '}${escapeHtml(v.title)}"><img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="${escapeHtml(v.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/sddefault.jpg';"><span class="video-play-ring" aria-hidden="true">&#9654;</span><div class="video-overlay-bar tabular"><span class="video-heat-num">${heatLbl} ${v.heat}</span><span>${v.duration}</span></div></button></div><div class="video-meta-row tabular"><span>${escapeHtml(v.channel)} ${chTag}</span><span>${formatViews(v.views)}</span></div><button type="button" class="video-title-btn" data-play-video="${v.id}">${escapeHtml(v.title)}</button><p style="font-size:var(--text-sm); color:var(--text-muted);">${escapeHtml(v.note)}</p><div class="video-foot-row"><button type="button" class="text-action-btn" style="color:var(--accent); font-weight:700;" data-play-video="${v.id}">${playLbl}</button><div style="display:flex; gap:0.85rem;"><button type="button" class="text-action-btn" data-share-video="${v.id}">${shareLbl}</button><button type="button" class="text-action-btn tabular" data-play-video="${v.id}">${cmtLbl} (${cCount})</button></div></div></article>`;
+    return `<article class="video-item" id="video-${v.id}"><div class="video-media-slot" id="slot-${v.id}"><button type="button" class="video-cover-btn" data-inline-play="${v.id}" aria-label="${en ? 'Play inline ' : '当前卡片直接播放 '}${escapeHtml(v.title)}"><img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="${escapeHtml(v.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/sddefault.jpg';"><span class="video-play-ring" aria-hidden="true">&#9654;</span><div class="video-overlay-bar tabular"><span class="video-heat-num">${heatLbl} ${v.heat}</span><span>${v.duration}</span></div></button></div><div class="video-meta-row tabular"><span>${escapeHtml(v.channel)} ${chTag}</span><span>${formatViews(v.views)}</span></div><button type="button" class="video-title-btn" data-play-video="${v.id}">${escapeHtml(v.title)}</button><p style="font-size:var(--text-sm); color:var(--text-muted);">${escapeHtml(v.note)}</p><div class="video-foot-row"><button type="button" class="text-action-btn" style="color:var(--accent); font-weight:700;" data-play-video="${v.id}">${playLbl}</button><div style="display:flex; gap:0.85rem;"><button type="button" class="text-action-btn" data-share-video="${v.id}">${shareLbl}</button><button type="button" class="text-action-btn tabular" data-play-video="${v.id}" data-video-cmt-count="${v.id}">${cmtLbl} (${cCount})</button></div></div></article>`;
   }).join('');
   const wrap = document.getElementById('videoLoadMoreWrap');
   if (visible.length < fullList.length) {
@@ -638,6 +658,14 @@ function renderVideos() {
     wrap.innerHTML = `<button type="button" class="btn-secondary tabular" id="loadMoreVideosBtn">${moreText}</button>`;
     document.getElementById('loadMoreVideosBtn').addEventListener('click', () => { state.videoLimit += step; renderVideos(); });
   } else { wrap.innerHTML = ''; }
+}
+function updateVideoCommentCountsInPlace() {
+  const cmtLbl = isEn() ? EN.ui.commentsBtn : '评论';
+  document.querySelectorAll('[data-video-cmt-count]').forEach(btn => {
+    const vid = btn.dataset.videoCmtCount;
+    const cCount = (state.comments['v-' + vid] || []).length;
+    btn.textContent = `${cmtLbl} (${cCount})`;
+  });
 }
 const videoSearchInputEl = document.getElementById('videoSearchInput');
 if (videoSearchInputEl) {
@@ -794,10 +822,18 @@ function calcPostEngagement(p) {
   const rTotal = Number(rBag.fire || 0) + Number(rBag.like || 0) + Number(rBag.lol || 0);
   return (Number(p.upvotes || 0) * 3) + (cCount * 5) + rTotal + (isFreshPost48h(p) ? 180 : 0);
 }
+function getPostTimestamp(p) {
+  if (p.createdAt) { const parsed = Date.parse(p.createdAt); if (!isNaN(parsed)) return parsed; }
+  const m = String(p.id || '').match(/^p-(\d{13})$/);
+  return m ? Number(m[1]) : 0;
+}
 function renderCreatorSpotlight() {
   const box = document.getElementById('creatorSpotlight'); if (!box) return;
-  const en = isEn(), stats = {};
+  const en = isEn(), stats = {}, sevenDaysMs = 7 * 24 * 3600 * 1000;
   state.posts.forEach(p => {
+    if (p.isEditorial || DEFAULT_POSTS.some(d => d.id === p.id)) return;
+    const ts = getPostTimestamp(p);
+    if (!ts || (Date.now() - ts) > sevenDaysMs) return;
     const a = p.author || '@Guest';
     if (!stats[a]) stats[a] = { author: a, score: 0, count: 0, isMember: Boolean(p.isMember) };
     stats[a].score += calcPostEngagement(p);
@@ -805,7 +841,11 @@ function renderCreatorSpotlight() {
     if (p.isMember) stats[a].isMember = true;
   });
   const top = Object.values(stats).sort((a, b) => b.score - a.score).slice(0, 5);
-  const title = en ? '🏆 Top Creators This Week:' : '🏆 本周精选创作者：';
+  const title = en ? '🏆 Top Creators (7d):' : '🏆 近 7 天真实创作者榜：';
+  if (!top.length) {
+    box.innerHTML = `<span class="creator-spotlight-title">${title}</span><span style="font-size:var(--text-sm); color:var(--text-muted);">${en ? 'Weekly #1 spot is open — post a verified guide to claim it' : '本周 #1 席位虚位以待，发一条实测攻略立刻登榜'}</span>`;
+    return;
+  }
   const clearBtn = state.creatorFilter ? `<button type="button" class="text-action-btn" data-filter-creator="">${en ? 'Show All' : '查看全部'}</button>` : '';
   box.innerHTML = `<span class="creator-spotlight-title">${title}</span>` + top.map((c, idx) => `<button type="button" class="creator-chip tabular${state.creatorFilter === c.author ? ' active' : ''}" data-filter-creator="${escapeHtml(c.author)}"><span>#${idx + 1} ${escapeHtml(c.author)}${c.isMember ? ' ✓' : ''}</span><span class="creator-score">${c.score}</span></button>`).join('') + clearBtn;
 }
@@ -823,12 +863,14 @@ function renderCommunity() {
   list.innerHTML = filtered.map(raw => {
     const p = getPostCopy(raw), catLabel = en ? (EN.ui.postCategories[p.category] || p.category) : p.category;
     const voted = Boolean(state.upvoted[p.id]), ytId = extractYoutubeId(p.videoUrl), cCount = (state.comments[p.id] || []).length;
-    const freshTag = isFreshPost48h(p) ? `<span class="new-boost-badge">${en ? '48h Boost' : '新投稿扶持'}</span>` : '';
+    const isEd = Boolean(p.isEditorial || DEFAULT_POSTS.some(d => d.id === p.id));
+    const editorialTag = isEd ? `<span class="plat-tag">${en ? 'Editorial' : '编辑精选'}</span>` : '';
+    const freshTag = !isEd && isFreshPost48h(p) ? `<span class="new-boost-badge">${en ? '48h Boost' : '新投稿扶持'}</span>` : '';
     const memberTag = p.isMember ? `<span class="member-badge">✓</span>` : '';
     const platTag = p.platform ? `<span class="plat-tag">${escapeHtml(p.platform)}</span>` : '';
     const mediaHtml = ytId ? `<div class="post-video-slot" id="post-slot-${p.id}"><button type="button" class="video-cover-btn" data-inline-play-post="${p.id}" data-yt-id="${ytId}" aria-label="${escapeHtml(inlineHint)} ${escapeHtml(p.title)}"><img src="https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg" alt="${escapeHtml(p.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${ytId}/sddefault.jpg';"><span class="video-play-ring" aria-hidden="true">&#9654;</span><div class="video-overlay-bar"><span class="video-heat-num">${escapeHtml(inlineHint)}</span><span>16:9</span></div></button></div>` : '';
     const cinemaBtn = ytId ? `<button type="button" class="text-action-btn" style="color:var(--accent); font-weight:700;" data-play-post-modal="${p.id}" data-yt-id="${ytId}">${escapeHtml(cinemaLbl)}</button>` : '';
-    return `<article class="post-row" id="post-${p.id}"><button type="button" class="upvote-btn tabular" data-upvote="${p.id}" aria-pressed="${voted}"><span>&#9650;</span><span>${p.upvotes}</span></button><div><div class="post-meta"><span>${escapeHtml(catLabel)}</span><span>/</span><strong style="color:var(--accent-gold);">${escapeHtml(p.author)}</strong>${memberTag}${platTag}${freshTag}</div><h3>${escapeHtml(p.title)}</h3><p class="post-body">${escapeHtml(p.body)}</p>${mediaHtml}<div class="post-toolbar">${renderReactionButtons('post:' + p.id)}${cinemaBtn}<button type="button" class="text-action-btn tabular" data-open-comments="${p.id}" data-comment-title="${escapeHtml(p.title)}">${en ? EN.ui.expandComments(cCount) : `展开评论 (${cCount})`}</button><button type="button" class="text-action-btn" data-share-post="${p.id}">${escapeHtml(shareLbl)}</button></div></div></article>`;
+    return `<article class="post-row" id="post-${p.id}"><button type="button" class="upvote-btn tabular" data-upvote="${p.id}" aria-pressed="${voted}"><span>&#9650;</span><span>${p.upvotes}</span></button><div><div class="post-meta"><span>${escapeHtml(catLabel)}</span><span>/</span><strong style="color:var(--accent-gold);">${escapeHtml(p.author)}</strong>${editorialTag}${memberTag}${platTag}${freshTag}</div><h3>${escapeHtml(p.title)}</h3><p class="post-body">${escapeHtml(p.body)}</p>${mediaHtml}<div class="post-toolbar">${renderReactionButtons('post:' + p.id)}${cinemaBtn}<button type="button" class="text-action-btn tabular" data-open-comments="${p.id}" data-comment-title="${escapeHtml(p.title)}">${en ? EN.ui.expandComments(cCount) : `展开评论 (${cCount})`}</button><button type="button" class="text-action-btn" data-share-post="${p.id}">${escapeHtml(shareLbl)}</button></div></div></article>`;
   }).join('');
 }
 document.getElementById('communityFilterTabs').addEventListener('click', (e) => { const btn = e.target.closest('button[data-post-cat]'); if (!btn) return; state.postCat = btn.dataset.postCat; document.querySelectorAll('#communityFilterTabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn))); renderCommunity(); });
@@ -1089,6 +1131,20 @@ if (myChapterTabsEl) {
 }
 
 document.body.addEventListener('click', (e) => {
+  const saveNextBtn = e.target.closest('[data-save-next-label]');
+  if (saveNextBtn) {
+    saveStore('vc_next_step', { label: saveNextBtn.dataset.saveNextLabel, href: saveNextBtn.dataset.saveNextHref || '#mechanics', savedAt: Date.now() });
+    renderResumeNextBar();
+    showToast(isEn() ? 'Saved as your next step for next session!' : '已保存为下次开游戏接着做的下一步');
+    return;
+  }
+  const clearNextBtn = e.target.closest('[data-clear-next-step]');
+  if (clearNextBtn) {
+    saveStore('vc_next_step', null);
+    renderResumeNextBar();
+    showToast(isEn() ? 'Next step marked done!' : '已清除该条续玩提示');
+    return;
+  }
   const creatorBtn = e.target.closest('[data-filter-creator]');
   if (creatorBtn) { state.creatorFilter = creatorBtn.dataset.filterCreator; renderCommunity(); return; }
   const verifyBtn = e.target.closest('[data-verify-key]');
@@ -1124,7 +1180,7 @@ document.getElementById('vmCommentForm').addEventListener('submit', (e) => {
   if (!state.comments[cKey]) state.comments[cKey] = [];
   state.comments[cKey].push({ author, time: isEn() ? EN.ui.justNow : '刚刚', text }); saveStore('vc_v7_comments', state.comments);
   if (window.VICE_CLOUD && window.VICE_CLOUD.enabled) { window.VICE_CLOUD.addComment(cKey, author, text); window.VICE_CLOUD.logEvent('comment', author, `[视频 ${state.activeVideoId}] ${text}`, { target: cKey }); }
-  document.getElementById('vmCommentText').value = ''; renderVideoModalComments(); renderVideos(); showToast(isEn() ? EN.ui.toasts.videoCommented : '已发表视频评论');
+  document.getElementById('vmCommentText').value = ''; renderVideoModalComments(); updateVideoCommentCountsInPlace(); showToast(isEn() ? EN.ui.toasts.videoCommented : '已发表视频评论');
 });
 
 document.getElementById('commentForm').addEventListener('submit', (e) => {
@@ -1159,16 +1215,25 @@ if (feedbackFormEl) {
   });
 }
 
-document.getElementById('publishForm').addEventListener('submit', (e) => {
+document.getElementById('publishForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const title = document.getElementById('postTitle').value.trim(), authorRaw = document.getElementById('postAuthor').value.trim(), category = document.getElementById('postCategory').value, videoUrl = document.getElementById('postVideoUrl').value.trim(), body = document.getElementById('postContent').value.trim();
   if (!title || !authorRaw || !body) return;
   rememberPlayerHandle(authorRaw);
   const cur = getActiveIdentity();
-  const newPost = { id: 'p-' + Date.now(), title, author: cur.handle || authorRaw, category, videoUrl, upvotes: 1, body, isMember: cur.isMember, platform: cur.platform };
+  const newPost = { id: 'p-' + Date.now(), createdAt: new Date().toISOString(), title, author: cur.handle || authorRaw, category, videoUrl, upvotes: 1, body, isMember: cur.isMember, platform: cur.platform };
   state.posts.unshift(newPost); state.upvoted[newPost.id] = true; saveStore('vc_v7_posts', state.posts); saveStore('vc_v7_upvoted', state.upvoted);
-  if (window.VICE_CLOUD && window.VICE_CLOUD.enabled) { window.VICE_CLOUD.createPost(newPost); window.VICE_CLOUD.logEvent('post', newPost.author, `[${category}] ${title}`, { id: newPost.id }); }
-  e.target.reset(); applySavedProfileInputs(); closeAllOverlays(); renderCommunity(); updateSocialCountersAndPulse(); jumpToLounge('posts', false); showToast(isEn() ? EN.ui.toasts.guidePublished : '已发布攻略到广场');
+  let cloudSynced = false;
+  if (window.VICE_CLOUD && window.VICE_CLOUD.enabled) {
+    cloudSynced = Boolean(await window.VICE_CLOUD.createPost(newPost));
+    if (cloudSynced) window.VICE_CLOUD.logEvent('post', newPost.author, `[${category}] ${title}`, { id: newPost.id });
+  }
+  e.target.reset(); applySavedProfileInputs(); closeAllOverlays(); renderCommunity(); updateSocialCountersAndPulse(); jumpToLounge('posts', false);
+  if (window.VICE_CLOUD && window.VICE_CLOUD.enabled && !cloudSynced) {
+    showToast(isEn() ? 'Saved as local draft (cloud sync pending, please retry)' : '已存本机草稿（云端写入暂未确认，稍后可重试）');
+  } else {
+    showToast(isEn() ? EN.ui.toasts.guidePublished : '已云端确认并发布到攻略广场');
+  }
 });
 
 document.getElementById('friendForm').addEventListener('submit', (e) => {
@@ -1226,7 +1291,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 async function syncCloudSocial() {
-  if (!window.VICE_CLOUD || !window.VICE_CLOUD.enabled) return;
+  if (document.hidden || !window.VICE_CLOUD || !window.VICE_CLOUD.enabled) return;
   const data = await window.VICE_CLOUD.fetchAll(); if (!data) return;
   if (Array.isArray(data.reactions)) {
     data.reactions.forEach(r => {
@@ -1237,7 +1302,7 @@ async function syncCloudSocial() {
   }
   if (Array.isArray(data.posts) && data.posts.length) {
     const seen = new Set(data.posts.map(p => p.id));
-    const mapped = data.posts.map(p => ({ id: p.id, title: p.title, author: p.author, category: p.category, videoUrl: p.video_url || '', upvotes: p.upvotes || 1, body: p.body, isMember: Boolean(p.is_member), platform: p.platform || '' }));
+    const mapped = data.posts.map(p => ({ id: p.id, createdAt: p.created_at || '', title: p.title, author: p.author, category: p.category, videoUrl: p.video_url || '', upvotes: p.upvotes || 1, body: p.body, isMember: Boolean(p.is_member), platform: p.platform || '' }));
     state.posts = mapped.concat(DEFAULT_POSTS.filter(d => !seen.has(d.id)));
     renderCommunity();
   }
@@ -1267,7 +1332,9 @@ async function syncCloudSocial() {
       const t = (c.created_at || '').slice(5, 16).replace('T', ' ') || 'live';
       grouped[c.target_key].push({ author: c.author, time: t, text: c.text });
     });
-    state.comments = grouped; renderVideos(); renderCommunity();
+    state.comments = grouped;
+    updateVideoCommentCountsInPlace();
+    renderCommunity();
   }
   updateSocialCountersAndPulse();
 }
@@ -1298,4 +1365,4 @@ async function loadCloudVideos() {
   } catch (e) {}
 }
 renderAll(); applySavedProfileInputs(); restartHeroAuto(); loadCloudVideos(); syncCloudSocial();
-if (window.VICE_CLOUD && window.VICE_CLOUD.enabled) setInterval(syncCloudSocial, 10000);
+if (window.VICE_CLOUD && window.VICE_CLOUD.enabled) setInterval(syncCloudSocial, 20000);
