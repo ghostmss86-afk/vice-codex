@@ -269,6 +269,44 @@
             <div class="calc-result-box" id="calcResultBox"></div>
           </div>
         </div>
+
+        <div class="relay-card" id="relaySection" aria-label="无剧透三站接力路线生成器">
+          <div class="relay-head">
+            <div>
+              <h3 id="relayTitle" style="font-size:1.25rem;">无剧透三站接力路线（今晚我就跑这条线）</h3>
+              <p id="relayDesc" style="font-size:var(--text-sm); color:var(--text-muted); margin-top:0.25rem;">选 3 个已核验点位排成今晚的开荒路线，一键导出无剧透 PNG 路线卡或发链接给好友复用。</p>
+            </div>
+            <span class="tabular" id="relayCodeTag" style="font-size:var(--text-sm); color:var(--accent-gold); font-weight:700;">ROUTE VC-CH2</span>
+          </div>
+          <div class="relay-shared-banner" id="relaySharedBanner" hidden>
+            <span id="relaySharedText"></span>
+            <button type="button" class="btn-primary" id="relayAdoptSharedBtn">一键用这条路线</button>
+          </div>
+          <div class="relay-controls">
+            <div class="field">
+              <label for="relayChapter" id="relayChapterLabel">当前章节</label>
+              <select id="relayChapter">
+                <option value="CH1">第 1 章</option>
+                <option value="CH2" selected>第 2 章</option>
+                <option value="CH3">第 3 章</option>
+                <option value="CH4">第 4 章</option>
+                <option value="CH5">第 5 章</option>
+              </select>
+            </div>
+            <div class="field"><label for="relayStop1" id="relayStop1Label">第 1 站（起点）</label><select id="relayStop1"></select></div>
+            <div class="field"><label for="relayStop2" id="relayStop2Label">第 2 站（中转）</label><select id="relayStop2"></select></div>
+            <div class="field"><label for="relayStop3" id="relayStop3Label">第 3 站（收官）</label><select id="relayStop3"></select></div>
+          </div>
+          <div class="relay-preview" id="relayPreview"></div>
+          <div class="relay-actions">
+            <div class="relay-btn-group">
+              <button type="button" class="btn-primary" id="relayUseBtn">📌 保存为我的路线并设为下一步</button>
+              <button type="button" class="btn-secondary" id="relayCopyLinkBtn">复制分享链接</button>
+              <button type="button" class="btn-secondary" id="relayPosterBtn">导出路线海报 PNG</button>
+            </div>
+            <span style="font-size:var(--text-table); color:var(--text-muted);" id="relayFootHint">零剧透 · 好友点开链接可直接一键接力</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -677,6 +715,42 @@
       <div class="drawer-foot" style="padding:0.75rem 0 0; border-top:0;">
         <button type="button" class="btn-secondary" data-close-drawer>取消</button>
         <button type="submit" class="btn-primary" id="feedbackSubmitBtn">发送给站长</button>
+      </div>
+    </form>
+  </aside>
+
+  <aside class="drawer" id="stuckDrawer" aria-label="就地卡点与失效回报" aria-hidden="true">
+    <div class="drawer-head">
+      <h3 id="stuckDrawerTitle">卡在哪一步？就地反馈</h3>
+      <button type="button" class="btn-secondary" data-close-drawer>关闭</button>
+    </div>
+    <form class="drawer-body" id="stuckForm">
+      <div class="stuck-target-badge" id="stuckTargetBadge">当前点位</div>
+      <input type="hidden" id="stuckTargetKey" value="">
+      <input type="hidden" id="stuckTargetName" value="">
+      <div class="field">
+        <label id="stuckReasonLabel">选择最接近的情况（自动带入当前地点）</label>
+        <div class="stuck-radio-group" id="stuckRadioGroup">
+          <label class="stuck-radio-item"><input type="radio" name="homeStuckReason" value="门打不开 / 密码无效" checked><span>门打不开 / 密码无效</span></label>
+          <label class="stuck-radio-item"><input type="radio" name="homeStuckReason" value="前置条件未触发"><span>前置条件未触发</span></label>
+          <label class="stuck-radio-item"><input type="radio" name="homeStuckReason" value="奖励不同 / 已被补丁改掉"><span>奖励不同 / 已被补丁改掉</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="stuckPlatform" id="stuckPlatLabel">你的游玩平台</label>
+        <select id="stuckPlatform">
+          <option value="PS5">PS5</option>
+          <option value="Xbox Series X|S">Xbox Series X|S</option>
+          <option value="PC / 其他">PC / 其他</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="stuckNote" id="stuckNoteLabel">补充一句细节或版本号（选填）</label>
+        <textarea id="stuckNote" maxlength="400" placeholder="例如：Update 1.002.001 试了两次没反应 / 版本不清楚..." style="min-height:80px;"></textarea>
+      </div>
+      <div class="drawer-foot" style="padding:0.75rem 0 0; border-top:0;">
+        <button type="button" class="btn-secondary" data-close-drawer>取消</button>
+        <button type="submit" class="btn-primary" id="stuckSubmitBtn">提交卡点报告</button>
       </div>
     </form>
   </aside>

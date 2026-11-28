@@ -954,9 +954,9 @@ document.getElementById('chatForm').addEventListener('submit', (e) => {
   document.getElementById('chatTextInput').value = ''; clearReplyTarget(); renderChat(); updateSocialCountersAndPulse(); showToast(isEn() ? EN.ui.toasts.chatSent(EN.ui.chatChannels[state.chatChannel] || state.chatChannel) : '已发送到 ' + state.chatChannel);
 });
 
-const backdrop = document.getElementById('backdrop'), videoModal = document.getElementById('videoModal'), publishDrawer = document.getElementById('publishDrawer'), commentDrawer = document.getElementById('commentDrawer'), friendDrawer = document.getElementById('friendDrawer'), feedbackDrawer = document.getElementById('feedbackDrawer'), searchModal = document.getElementById('searchModal'), authModal = document.getElementById('authModal');
+const backdrop = document.getElementById('backdrop'), videoModal = document.getElementById('videoModal'), publishDrawer = document.getElementById('publishDrawer'), commentDrawer = document.getElementById('commentDrawer'), friendDrawer = document.getElementById('friendDrawer'), feedbackDrawer = document.getElementById('feedbackDrawer'), stuckDrawer = document.getElementById('stuckDrawer'), searchModal = document.getElementById('searchModal'), authModal = document.getElementById('authModal');
 function closeAllOverlays() {
-  [videoModal, publishDrawer, commentDrawer, friendDrawer, feedbackDrawer, searchModal, authModal].forEach(el => { if (el) { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); } });
+  [videoModal, publishDrawer, commentDrawer, friendDrawer, feedbackDrawer, stuckDrawer, searchModal, authModal].forEach(el => { if (el) { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); } });
   backdrop.classList.remove('open'); backdrop.setAttribute('aria-hidden', 'true');
   document.getElementById('videoIframeWrap').innerHTML = ''; state.activeVideoId = null;
 }
@@ -1151,7 +1151,14 @@ document.body.addEventListener('click', (e) => {
   if (verifyBtn) {
     toggleReaction(verifyBtn.dataset.verifyKey, verifyBtn.dataset.verifyType);
     renderCodeVaultVerify(); renderMechanics();
-    showToast(verifyBtn.dataset.verifyType === 'like' ? (isEn() ? 'Marked as Working in current patch!' : '已标记：当前版本实测有效') : (isEn() ? 'Flagged as Patched / Outdated' : '已反馈：当前版本可能已失效'));
+    if (verifyBtn.dataset.verifyType === 'fire') {
+      const cell = verifyBtn.closest('.code-vault-cell, .mechanic-entry');
+      const titleNode = cell ? (cell.querySelector('.code-vault-region, h3')) : null;
+      const targetName = titleNode ? titleNode.textContent.trim() : verifyBtn.dataset.verifyKey;
+      openStuckDrawer(verifyBtn.dataset.verifyKey, targetName);
+    } else {
+      showToast(isEn() ? 'Marked as Working in current patch!' : '已标记：当前版本实测有效');
+    }
     return;
   }
   const reactBtn = e.target.closest('[data-react-key]'); if (reactBtn) { toggleReaction(reactBtn.dataset.reactKey, reactBtn.dataset.reactEmoji); return; }
@@ -1364,5 +1371,164 @@ async function loadCloudVideos() {
     checkHashDeepLink();
   } catch (e) {}
 }
-renderAll(); applySavedProfileInputs(); restartHeroAuto(); loadCloudVideos(); syncCloudSocial();
+const RELAY_STOPS = [
+  { id: 'black-eagle', zh: 'Black Eagle 仓库 (789987 / 031462)', en: 'Black Eagle Warehouse (789987 / 031462)', regionZh: 'Balsero · 两把传奇枪', regionEn: 'Balsero · 2 Legendaries', hrefZh: './zh/codes/black-eagle-warehouse/', hrefEn: './en/codes/black-eagle-warehouse/' },
+  { id: 'pelican', zh: 'Pelican Valley 三连码 (CLEAVES / 0072 / 0212)', en: 'Pelican Valley (CLEAVES / 0072 / 0212)', regionZh: 'Grassrivers · 传奇步枪 + $8,000', regionEn: 'Grassrivers · Rifle + $8,000', hrefZh: './zh/codes/pelican-valley/', hrefEn: './en/codes/pelican-valley/' },
+  { id: 'big-pine', zh: 'Big Pine 地堡 (085355)', en: 'Big Pine Bunker (085355)', regionZh: 'Leonida Keys · Cold War 556', regionEn: 'Leonida Keys · Cold War 556', hrefZh: '#mechanics', hrefEn: '#mechanics' },
+  { id: 'sharktooth', zh: 'Sharktooth 岛密室 (010317 / 2975)', en: 'Sharktooth Island (010317 / 2975)', regionZh: 'Leonida Keys · Russo 1992', regionEn: 'Leonida Keys · Russo 1992', hrefZh: '#mechanics', hrefEn: '#mechanics' },
+  { id: 'ufo-2314', zh: 'Port Gellhorn 研究设施 (2314)', en: 'Port Gellhorn UFO Facility (2314)', regionZh: 'Port Gellhorn · 永久三维上限', regionEn: 'Port Gellhorn · Permanent Stats', hrefZh: '#mechanics', hrefEn: '#mechanics' },
+  { id: 'couch-revolver', zh: 'Tanglewood 树顶沙发左轮', en: 'Tanglewood Tree-Couch Revolver', regionZh: 'Port Gellhorn · Mustang .357', regionEn: 'Port Gellhorn · Mustang .357', hrefZh: '#sweep', hrefEn: '#sweep' },
+  { id: 'brooks-556', zh: 'Brooks 船厂二楼 Clunker 556', en: 'Brooks Boatworks Clunker 556', regionZh: 'Port Gellhorn · 免费传奇步枪', regionEn: 'Port Gellhorn · Free Rifle', hrefZh: '#sweep', hrefEn: '#sweep' },
+  { id: 'tola-bay', zh: 'Tola Bay 电脑终端 (0612)', en: 'Tola Bay PC Terminal (0612)', regionZh: 'Grassrivers · 隐藏据点情报', regionEn: 'Grassrivers · Terminal Loot', hrefZh: '#mechanics', hrefEn: '#mechanics' },
+  { id: 'emerus', zh: '码头集装箱 Black Widow Emerus', en: 'Dock Container Black Widow Emerus', regionZh: 'Vice City · 免费 8.9 极速超跑', regionEn: 'Vice City · Free 8.9 Supercar', hrefZh: '#arsenal', hrefEn: '#arsenal' },
+  { id: 'vault-radio', zh: 'Downtown 夜店 WAiNK 隐藏电台', en: 'Downtown Club WAiNK Secret Radio', regionZh: 'Vice City · 解锁 The Vault', regionEn: 'Vice City · Unlock The Vault', hrefZh: '#sweep', hrefEn: '#sweep' }
+];
+
+function openStuckDrawer(targetKey, targetName) {
+  const en = isEn();
+  const badge = document.getElementById('stuckTargetBadge');
+  const keyInp = document.getElementById('stuckTargetKey');
+  const nameInp = document.getElementById('stuckTargetName');
+  if (badge) badge.textContent = (en ? 'Location: ' : '当前点位：') + targetName;
+  if (keyInp) keyInp.value = targetKey;
+  if (nameInp) nameInp.value = targetName;
+  const titleEl = document.getElementById('stuckDrawerTitle');
+  if (titleEl) titleEl.textContent = en ? 'Where Did You Get Stuck?' : '卡在哪一步？就地反馈';
+  const submitBtn = document.getElementById('stuckSubmitBtn');
+  if (submitBtn) submitBtn.textContent = en ? 'Send Stuck Report' : '提交卡点报告';
+  openOverlay(stuckDrawer);
+}
+
+const stuckFormEl = document.getElementById('stuckForm');
+if (stuckFormEl) {
+  stuckFormEl.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const targetKey = (document.getElementById('stuckTargetKey') || {}).value || 'unknown';
+    const targetName = (document.getElementById('stuckTargetName') || {}).value || targetKey;
+    const reason = (stuckFormEl.querySelector('input[name="homeStuckReason"]:checked') || {}).value || '门打不开';
+    const plat = (document.getElementById('stuckPlatform') || {}).value || 'PS5';
+    const note = ((document.getElementById('stuckNote') || {}).value || '').trim();
+    const cur = getActiveIdentity();
+    const msg = `[卡点汇报 · ${targetName} (${targetKey}) / ${plat}] ${reason}${note ? ' · ' + note : ''}`;
+    const item = { id: 'stuck-' + Date.now(), category: '攻略纠错', author: cur.handle || '@匿名玩家', contact: plat, message: msg, createdAt: new Date().toISOString() };
+    const localFb = loadStore('vc_local_feedback', []); localFb.unshift(item); saveStore('vc_local_feedback', localFb.slice(0, 50));
+    if (window.VICE_CLOUD && window.VICE_CLOUD.submitFeedback) await window.VICE_CLOUD.submitFeedback(item);
+    stuckFormEl.reset(); closeAllOverlays();
+    showToast(isEn() ? 'Stuck report sent! We will verify this step on the latest patch.' : '已收到你的卡点汇报，站长会优先核验当前版本！');
+  });
+}
+
+function getRelaySelection() {
+  const ch = (document.getElementById('relayChapter') || {}).value || 'CH2';
+  const s1 = (document.getElementById('relayStop1') || {}).value || 'black-eagle';
+  const s2 = (document.getElementById('relayStop2') || {}).value || 'pelican';
+  const s3 = (document.getElementById('relayStop3') || {}).value || 'ufo-2314';
+  return { ch, stops: [s1, s2, s3] };
+}
+function makeRelayCode(ch, stops) {
+  const raw = ch + ':' + stops.join(',');
+  let hash = 0;
+  for (let i = 0; i < raw.length; i++) hash = ((hash * 31) + raw.charCodeAt(i)) >>> 0;
+  return `VC-${ch}-${hash.toString(36).toUpperCase().slice(0, 4)}`;
+}
+function populateRelaySelects() {
+  const en = isEn();
+  const saved = loadStore('vc_relay_route', { ch: 'CH2', stops: ['black-eagle', 'pelican', 'ufo-2314'] });
+  const chEl = document.getElementById('relayChapter');
+  if (chEl && saved.ch) chEl.value = saved.ch;
+  ['relayStop1', 'relayStop2', 'relayStop3'].forEach((id, idx) => {
+    const sel = document.getElementById(id); if (!sel) return;
+    const curVal = sel.value || (saved.stops && saved.stops[idx]) || RELAY_STOPS[idx].id;
+    sel.innerHTML = RELAY_STOPS.map(st => `<option value="${st.id}">${escapeHtml(en ? st.en : st.zh)}</option>`).join('');
+    sel.value = RELAY_STOPS.some(st => st.id === curVal) ? curVal : RELAY_STOPS[idx].id;
+  });
+}
+function renderRelayCard() {
+  const preview = document.getElementById('relayPreview'); if (!preview) return;
+  const en = isEn();
+  const { ch, stops } = getRelaySelection();
+  const code = makeRelayCode(ch, stops);
+  const codeEl = document.getElementById('relayCodeTag');
+  if (codeEl) codeEl.textContent = `ROUTE ${code}`;
+  const tEl = document.getElementById('relayTitle');
+  if (tEl) tEl.textContent = en ? 'Spoiler-Free 3-Stop Relay Route (Tonight’s Run)' : '无剧透三站接力路线（今晚我就跑这条线）';
+  const dEl = document.getElementById('relayDesc');
+  if (dEl) dEl.textContent = en ? 'Pick 3 verified stops for your session, export a spoiler-free PNG card, or send a link friends can adopt in 1 click.' : '选 3 个已核验点位排成今晚的开荒路线，一键导出无剧透 PNG 路线卡或发链接给好友复用。';
+  preview.innerHTML = stops.map((sid, idx) => {
+    const st = RELAY_STOPS.find(x => x.id === sid) || RELAY_STOPS[0];
+    const href = en ? st.hrefEn : st.hrefZh;
+    return `<div class="relay-stop"><div class="relay-stop-num tabular">${en ? 'STOP 0' + (idx + 1) : '第 ' + (idx + 1) + ' 站'}</div><div class="relay-stop-title">${escapeHtml(en ? st.en : st.zh)}</div><div class="relay-stop-sub">${escapeHtml(en ? st.regionEn : st.regionZh)}</div><a href="${escapeHtml(href)}" class="text-action-btn" style="margin-top:0.25rem;">${en ? 'Open Stop →' : '查看点位 →'}</a></div>`;
+  }).join('');
+}
+function adoptCurrentRelay(showNotice) {
+  const en = isEn();
+  const { ch, stops } = getRelaySelection();
+  saveStore('vc_relay_route', { ch, stops });
+  const first = RELAY_STOPS.find(x => x.id === stops[0]) || RELAY_STOPS[0];
+  saveStore('vc_next_step', { label: (en ? `Relay Stop 1: ${first.en}` : `接力路线第 1 站：${first.zh}`), href: en ? first.hrefEn : first.hrefZh, savedAt: Date.now() });
+  renderResumeNextBar();
+  if (showNotice) showToast(en ? 'Route saved! Stop 1 is pinned to your Resume bar.' : '路线已保存！第 1 站已设为你的「接着上次」下一步');
+}
+function downloadRelayPosterPng() {
+  const en = isEn();
+  const { ch, stops } = getRelaySelection();
+  const code = makeRelayCode(ch, stops);
+  const canvas = document.createElement('canvas'); canvas.width = 1200; canvas.height = 630; const ctx = canvas.getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, 1200, 630); grad.addColorStop(0, '#090E16'); grad.addColorStop(0.6, '#131D2E'); grad.addColorStop(1, '#231624');
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, 1200, 630);
+  ctx.strokeStyle = 'rgba(245, 242, 235, 0.16)'; ctx.lineWidth = 2; ctx.strokeRect(36, 36, 1128, 558);
+  ctx.fillStyle = '#F5B041'; ctx.font = '700 22px "Space Grotesk", "Noto Sans SC", sans-serif';
+  ctx.fillText(en ? `VICE CODEX  |  SPOILER-FREE 3-STOP RELAY  |  ${code}` : `罪城全书 VICE CODEX  |  无剧透三站接力路线  |  ${code}`, 72, 96);
+  ctx.fillStyle = '#F5F2EB'; ctx.font = '900 46px "Space Grotesk", "Noto Sans SC", sans-serif';
+  ctx.fillText(en ? `Tonight’s ${ch} Run — 3 Verified Stops` : `今晚 ${ch} 开荒三站接力路线`, 72, 162);
+  stops.forEach((sid, idx) => {
+    const st = RELAY_STOPS.find(x => x.id === sid) || RELAY_STOPS[0];
+    const y = 225 + idx * 102;
+    ctx.fillStyle = 'rgba(245, 242, 235, 0.06)'; ctx.fillRect(72, y, 1056, 84);
+    ctx.fillStyle = '#FF5A36'; ctx.fillRect(72, y, 6, 84);
+    ctx.fillStyle = '#2EC4B6'; ctx.font = '700 20px "Space Grotesk", "Noto Sans SC", sans-serif';
+    ctx.fillText(`0${idx + 1}`, 98, y + 36);
+    ctx.fillStyle = '#F5F2EB'; ctx.font = '700 26px "Space Grotesk", "Noto Sans SC", sans-serif';
+    ctx.fillText(en ? st.en : st.zh, 152, y + 38);
+    ctx.fillStyle = '#9AA7B8'; ctx.font = '500 20px "Noto Sans SC", sans-serif';
+    ctx.fillText(en ? st.regionEn : st.regionZh, 152, y + 68);
+  });
+  ctx.fillStyle = 'rgba(245, 242, 235, 0.58)'; ctx.font = '500 20px "Space Grotesk", "Noto Sans SC", sans-serif';
+  ctx.fillText(en ? `Zero Spoilers · Open VICE CODEX with route ${code} to run or remix this route` : `零剧透实测点位 · 路线号 ${code} · 罪城全书 GTA 6 玩家实战百科`, 72, 560);
+  const a = document.createElement('a'); a.download = `vice-codex-relay-${code.toLowerCase()}.png`; a.href = canvas.toDataURL('image/png'); a.click();
+  showToast(en ? 'Downloaded 3-stop relay poster PNG!' : '已导出无剧透三站接力路线海报 PNG');
+}
+function initRelayRoute() {
+  populateRelaySelects();
+  const params = new URLSearchParams(location.search);
+  const shared = params.get('relay');
+  if (shared && shared.includes(':')) {
+    const [ch, listStr] = shared.split(':');
+    const parts = (listStr || '').split(',').filter(id => RELAY_STOPS.some(s => s.id === id));
+    if (parts.length === 3) {
+      const chEl = document.getElementById('relayChapter'); if (chEl && /^CH[1-5]$/.test(ch)) chEl.value = ch;
+      ['relayStop1', 'relayStop2', 'relayStop3'].forEach((id, idx) => { const el = document.getElementById(id); if (el) el.value = parts[idx]; });
+      const banner = document.getElementById('relaySharedBanner'), txt = document.getElementById('relaySharedText');
+      if (banner && txt) {
+        txt.textContent = isEn() ? `Loaded a friend’s shared 3-stop route (${makeRelayCode(ch, parts)})!` : `已载入好友分享的三站接力路线（${makeRelayCode(ch, parts)}），点右侧按钮直接加入你的清单！`;
+        banner.hidden = false;
+      }
+    }
+  }
+  renderRelayCard();
+  ['relayChapter', 'relayStop1', 'relayStop2', 'relayStop3'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.addEventListener('change', renderRelayCard);
+  });
+  const useBtn = document.getElementById('relayUseBtn'); if (useBtn) useBtn.addEventListener('click', () => adoptCurrentRelay(true));
+  const adoptBtn = document.getElementById('relayAdoptSharedBtn'); if (adoptBtn) adoptBtn.addEventListener('click', () => { adoptCurrentRelay(true); const b = document.getElementById('relaySharedBanner'); if (b) b.hidden = true; });
+  const copyBtn = document.getElementById('relayCopyLinkBtn');
+  if (copyBtn) copyBtn.addEventListener('click', () => {
+    const { ch, stops } = getRelaySelection();
+    const shareUrl = `${location.origin}${location.pathname}?relay=${encodeURIComponent(ch + ':' + stops.join(','))}#relaySection`;
+    copyText(shareUrl, isEn() ? 'Copied 3-stop relay link!' : '已复制三站接力路线分享链接，发给好友即可一键接力');
+  });
+  const posterBtn = document.getElementById('relayPosterBtn'); if (posterBtn) posterBtn.addEventListener('click', downloadRelayPosterPng);
+}
+
+renderAll(); initRelayRoute(); applySavedProfileInputs(); restartHeroAuto(); loadCloudVideos(); syncCloudSocial();
 if (window.VICE_CLOUD && window.VICE_CLOUD.enabled) setInterval(syncCloudSocial, 20000);
