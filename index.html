@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="罪城全书 VICE CODEX：GTA 6 全玩法实战百科，收录 1,200+ 条实测攻略视频、8 组全图门禁与保险箱密码速查板、6 大区域扫荡清单、127 传奇武器、劫案销赃计算器与 100% 奖杯战绩卡。">
+  <meta name="description" content="罪城全书 VICE CODEX：GTA 6 全玩法实战百科，收录 1,200+ 条实测攻略视频信息流、8 组全图门禁密码速查板、6 大区域扫荡清单、127 传奇武器与 100% 奖杯战绩卡。">
   <link rel="canonical" href="https://vice-codex.ghostmss86.workers.dev/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vice-codex.ghostmss86.workers.dev/">
-  <meta property="og:title" content="罪城全书 VICE CODEX v8.1 - GTA 6 实战攻略与玩家社区">
-  <meta property="og:description" content="1,200+ 条实战攻略视频站内播放、中英双语独立详情页、8 组固定密码一键复制与 100% 奖杯海报生成器。">
+  <meta property="og:title" content="罪城全书 VICE CODEX v8.1">
+  <meta property="og:description" content="罪城全书 VICE CODEX：GTA 6 全玩法实战百科，收录 1,200+ 条实测攻略视频信息流、8 组全图门禁密码速查板、6 大区域扫荡清单、127 传奇武器与 100% 奖杯战绩卡。">
   <meta property="og:image" content="https://vice-codex.ghostmss86.workers.dev/assets/vice-city.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <title>罪城全书 VICE CODEX v8.1</title>
@@ -40,19 +40,19 @@
   }
   </script>
 </head>
-<body>
+<body data-page="home" data-base=".">
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#top" class="brand-wordmark">罪城全书 <span>VICE CODEX</span></a>
+      <a href="./" class="brand-wordmark">罪城全书 <span>VICE CODEX</span></a>
       <nav aria-label="主导航">
         <ul class="nav-links">
-          <li><a href="#videos">70 视频库</a></li>
-          <li><a href="#sweep">第二屏工具</a></li>
-          <li><a href="#regions">六大区域</a></li>
-          <li><a href="#mechanics">机制密码</a></li>
-          <li><a href="#arsenal">超跑武器</a></li>
-          <li><a href="#checklist">100% 战绩卡</a></li>
-          <li><a href="#lounge" class="nav-link-social">社交聊天</a></li>
+          <li><a href="./videos/" data-nav="videos">70 视频库</a></li>
+          <li><a href="./sweep/" data-nav="sweep">第二屏工具</a></li>
+          <li><a href="./regions/" data-nav="regions">六大区域</a></li>
+          <li><a href="./mechanics/" data-nav="mechanics">机制密码</a></li>
+          <li><a href="./arsenal/" data-nav="arsenal">超跑武器</a></li>
+          <li><a href="./checklist/" data-nav="checklist">100% 战绩卡</a></li>
+          <li><a href="./lounge/" data-nav="lounge" class="nav-link-social">社交聊天</a></li>
         </ul>
       </nav>
       <div class="header-actions">
@@ -65,14 +65,13 @@
       </div>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航">
-      <a href="#videos">70 条高流量视频（站内播放）</a>
-      <a href="#sweep">区域扫荡与销赃计算器</a>
-      <a href="#regions">莱奥尼达六大区域</a>
-      <a href="#mechanics">全玩法机制与 8 组密码</a>
-      <a href="#arsenal">超跑与传奇武器</a>
-      <a href="#chapters">五大章节赚钱路线</a>
-      <a href="#checklist">100% 奖杯与战绩卡</a>
-      <a href="#lounge" class="nav-link-social">社交聊天与交友大厅</a>
+      <a href="./videos/" data-nav="videos">70 条高流量视频（无限滚动流）</a>
+      <a href="./sweep/" data-nav="sweep">区域扫荡、销赃计算与三站接力</a>
+      <a href="./regions/" data-nav="regions">莱奥尼达六大区域与五大章节</a>
+      <a href="./mechanics/" data-nav="mechanics">全玩法机制与 8 组门禁密码</a>
+      <a href="./arsenal/" data-nav="arsenal">极速超跑与传奇武器榜</a>
+      <a href="./checklist/" data-nav="checklist">100% 奖杯追踪与战绩海报</a>
+      <a href="./lounge/" data-nav="lounge" class="nav-link-social">社交聊天与交友大厅</a>
       <div class="mobile-nav-tools">
         <button type="button" class="btn-secondary" id="mobileAccountBtn">登录 / 游客</button>
         <button type="button" class="btn-secondary" id="mobileLangToggleBtn">EN</button>
@@ -106,32 +105,32 @@
 
     <nav class="wayfinding-bar" id="wayfindingBar" aria-label="全站功能快速导览">
       <div class="container wayfinding-grid">
-        <a href="#videos" class="wayfinding-item">
+        <a href="./videos/" class="wayfinding-item">
           <span class="wayfinding-num tabular">01</span>
-          <span class="wayfinding-title">站内视频库</span>
-          <span class="wayfinding-desc">原位播放支持全屏</span>
+          <span class="wayfinding-title">站内视频流</span>
+          <span class="wayfinding-desc">独立页无限下滑原位播</span>
         </a>
-        <a href="#sweep" class="wayfinding-item">
+        <a href="./sweep/" class="wayfinding-item">
           <span class="wayfinding-num tabular">02</span>
           <span class="wayfinding-title">第二屏扫荡</span>
           <span class="wayfinding-desc">区域清单 + 劫案计算</span>
         </a>
-        <a href="#mechanics" class="wayfinding-item">
+        <a href="./mechanics/" class="wayfinding-item">
           <span class="wayfinding-num tabular">03</span>
           <span class="wayfinding-title">8 组门禁密码</span>
           <span class="wayfinding-desc">一键复制 + 机制速查</span>
         </a>
-        <a href="#arsenal" class="wayfinding-item">
+        <a href="./arsenal/" class="wayfinding-item">
           <span class="wayfinding-num tabular">04</span>
           <span class="wayfinding-title">超跑与传奇枪</span>
           <span class="wayfinding-desc">极速榜 + 127 武器</span>
         </a>
-        <a href="#checklist" class="wayfinding-item">
+        <a href="./checklist/" class="wayfinding-item">
           <span class="wayfinding-num tabular">05</span>
           <span class="wayfinding-title">100% 战绩卡</span>
           <span class="wayfinding-desc">勾选导出 PNG 海报</span>
         </a>
-        <a href="#lounge" class="wayfinding-item wayfinding-highlight">
+        <a href="./lounge/" class="wayfinding-item wayfinding-highlight">
           <span class="wayfinding-num tabular">06</span>
           <span class="wayfinding-title">社交聊天大厅</span>
           <span class="wayfinding-desc">发攻略 / 找车队 / 聊天</span>
@@ -160,371 +159,23 @@
     </div>
     <div class="resume-next-bar" id="resumeNextBar" hidden aria-label="上次保存的下一步"></div>
 
-    <section class="section" id="videos">
+    <section class="section" id="homeVideosPreview">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>70 条高流量实战视频库（站内直接播放）</h2>
-            <p class="section-lead">按实时热度算法自动排位。点击卡片中心播放键直接在卡片内原位播放并支持全屏，点击底部按钮可开启影院大屏与评论侧栏。</p>
+            <h2 id="homeVideosTitle">热门实战视频快览</h2>
+            <p class="section-lead">精选当前热度最高的 6 条实测攻略，点击卡片原位播放；想无限下滑刷完整信息流请进入独立视频库。</p>
             <div class="cloud-status-line tabular" id="videoCloudStatus"></div>
           </div>
-          <div class="controls-row">
-            <input type="search" class="video-search-input" id="videoSearchInput" placeholder="实时筛选视频关键词（如 789987 / Thrax / glitch）..." aria-label="实时搜索视频">
-            <div class="segmented" role="tablist" aria-label="筛选视频分类" id="videoCatTabs">
-              <button type="button" role="tab" aria-selected="true" data-vcat="all">全部 70 条</button>
-              <button type="button" role="tab" aria-selected="false" data-vcat="starter">开荒避坑</button>
-              <button type="button" role="tab" aria-selected="false" data-vcat="money">赚钱劫案</button>
-              <button type="button" role="tab" aria-selected="false" data-vcat="weapons">武器地堡</button>
-              <button type="button" role="tab" aria-selected="false" data-vcat="vehicles">超跑改装</button>
-              <button type="button" role="tab" aria-selected="false" data-vcat="easter">隐藏彩蛋</button>
-              <button type="button" role="tab" aria-selected="false" data-vcat="cheats">作弊与100%</button>
-            </div>
-            <select class="sort-select" id="videoSortSelect" aria-label="视频排序方式">
-              <option value="heat">按实时热度排序</option>
-              <option value="views">按播放量排序</option>
-              <option value="newest">按最新收录排序</option>
-            </select>
-          </div>
-        </div>
-        <div class="my-chapter-bar" id="myChapterBar" aria-label="按当前游玩章节个性化推荐">
-          <span class="my-chapter-label" id="myChapterLabel">🎯 我当前玩到：</span>
-          <div class="segmented" role="tablist" aria-label="选择当前章节" id="myChapterTabs">
-            <button type="button" role="tab" aria-selected="true" data-my-ch="0">全章节推荐</button>
-            <button type="button" role="tab" aria-selected="false" data-my-ch="1">第 1 章 · 群岛开荒</button>
-            <button type="button" role="tab" aria-selected="false" data-my-ch="2">第 2 章 · 格尔霍恩</button>
-            <button type="button" role="tab" aria-selected="false" data-my-ch="3">第 3 章 · 罪恶都市</button>
-            <button type="button" role="tab" aria-selected="false" data-my-ch="4">第 4 章 · 大型金库</button>
-            <button type="button" role="tab" aria-selected="false" data-my-ch="5">第 5 章 · 100% 冲刺</button>
-          </div>
-          <span class="my-chapter-hint" id="myChapterHint">选择后自动联动优先视频、扫荡清单与劫案计算器</span>
+          <a href="./videos/" class="btn-primary" id="homeOpenFeedBtn">进入完整无限滚动视频流 &#8594;</a>
         </div>
         <div class="video-grid" id="videoGrid"></div>
-        <div class="load-more-wrap" id="videoLoadMoreWrap"></div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="sweep">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>主机玩家第二屏实战工作台</h2>
-            <p class="section-lead">左侧按你当前所在的莱奥尼达区域扫荡必拿收集与密码，拿一个勾一个；右侧实时测算劫案最赚钱的销赃人与载具收益。</p>
+        <div class="home-quick-foot">
+          <span style="font-size:var(--text-sm); color:var(--text-muted);">顶部每个菜单均为独立专题页面，切换更轻快、专注不串屏。</span>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <a href="./mechanics/" class="btn-secondary">直达 8 组门禁密码板 &#8594;</a>
+            <a href="./videos/" class="btn-primary">打开完整视频信息流 &#8594;</a>
           </div>
-          <div class="segmented" role="tablist" aria-label="选择扫荡区域" id="sweepRegionTabs">
-            <button type="button" role="tab" aria-selected="true" data-sweep="port-gellhorn">Port Gellhorn</button>
-            <button type="button" role="tab" aria-selected="false" data-sweep="vice-city">Vice City</button>
-            <button type="button" role="tab" aria-selected="false" data-sweep="leonida-keys">Leonida Keys</button>
-            <button type="button" role="tab" aria-selected="false" data-sweep="grassrivers">Grassrivers</button>
-            <button type="button" role="tab" aria-selected="false" data-sweep="mount-kalaga">Mount Kalaga</button>
-          </div>
-        </div>
-
-        <div class="sweep-layout">
-          <div>
-            <div class="sweep-banner" id="sweepBanner"></div>
-            <div id="sweepChecklist"></div>
-          </div>
-
-          <div class="calc-panel">
-            <h3>劫案收益与销赃决策器</h3>
-            <p style="font-size:var(--text-sm); color:var(--text-muted);">选好当前章节、载具容量与目标赃物，立刻知道该送给哪位销赃人、能不能安全绕开染料包。</p>
-            <div class="calc-grid">
-              <div class="field">
-                <label for="calcChapter">当前章节</label>
-                <select id="calcChapter">
-                  <option value="1">第 1 章（无干扰器）</option>
-                  <option value="2">第 2 章（解锁 Moses 偷车）</option>
-                  <option value="3" selected>第 3 章（已拿染料包干扰器）</option>
-                  <option value="4">第 4 章（开放 20 万大型金库）</option>
-                  <option value="5">第 5 章及终局</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="calcVehicle">撤离载具</label>
-                <select id="calcVehicle">
-                  <option value="0">摩托车（0 赃物袋）</option>
-                  <option value="2">双主角徒步（每人 2 袋）</option>
-                  <option value="4">双人配合传袋（共 4 袋）</option>
-                  <option value="8" selected>厢式货车 / 皮卡（最多 8 袋）</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="calcLoot">主要赃物类型</label>
-                <select id="calcLoot">
-                  <option value="jewelry" selected>珠宝与标记钞票</option>
-                  <option value="narcotics">违禁品（Narcotics）</option>
-                  <option value="supercar">指定稀缺超跑</option>
-                  <option value="vault">大型银行金库现金</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="calcProfile">犯罪档案路线</label>
-                <select id="calcProfile">
-                  <option value="pro" selected>Professional / Hardened（潜行高充能）</option>
-                  <option value="violent">Violent / Psycho（强攻爆头）</option>
-                  <option value="irredeemable">Irredeemable（无聚焦加成）</option>
-                </select>
-              </div>
-            </div>
-            <div class="calc-result-box" id="calcResultBox"></div>
-          </div>
-        </div>
-
-        <div class="relay-card" id="relaySection" aria-label="无剧透三站接力路线生成器">
-          <div class="relay-head">
-            <div>
-              <h3 id="relayTitle" style="font-size:1.25rem;">无剧透三站接力路线（今晚我就跑这条线）</h3>
-              <p id="relayDesc" style="font-size:var(--text-sm); color:var(--text-muted); margin-top:0.25rem;">选 3 个已核验点位排成今晚的开荒路线，一键导出无剧透 PNG 路线卡或发链接给好友复用。</p>
-            </div>
-            <span class="tabular" id="relayCodeTag" style="font-size:var(--text-sm); color:var(--accent-gold); font-weight:700;">ROUTE VC-CH2</span>
-          </div>
-          <div class="relay-shared-banner" id="relaySharedBanner" hidden>
-            <span id="relaySharedText"></span>
-            <button type="button" class="btn-primary" id="relayAdoptSharedBtn">一键用这条路线</button>
-          </div>
-          <div class="relay-controls">
-            <div class="field">
-              <label for="relayChapter" id="relayChapterLabel">当前章节</label>
-              <select id="relayChapter">
-                <option value="CH1">第 1 章</option>
-                <option value="CH2" selected>第 2 章</option>
-                <option value="CH3">第 3 章</option>
-                <option value="CH4">第 4 章</option>
-                <option value="CH5">第 5 章</option>
-              </select>
-            </div>
-            <div class="field"><label for="relayStop1" id="relayStop1Label">第 1 站（起点）</label><select id="relayStop1"></select></div>
-            <div class="field"><label for="relayStop2" id="relayStop2Label">第 2 站（中转）</label><select id="relayStop2"></select></div>
-            <div class="field"><label for="relayStop3" id="relayStop3Label">第 3 站（收官）</label><select id="relayStop3"></select></div>
-          </div>
-          <div class="relay-preview" id="relayPreview"></div>
-          <div class="relay-actions">
-            <div class="relay-btn-group">
-              <button type="button" class="btn-primary" id="relayUseBtn">📌 保存为我的路线并设为下一步</button>
-              <button type="button" class="btn-secondary" id="relayCopyLinkBtn">复制分享链接</button>
-              <button type="button" class="btn-secondary" id="relayPosterBtn">导出路线海报 PNG</button>
-            </div>
-            <span style="font-size:var(--text-table); color:var(--text-muted);" id="relayFootHint">零剧透 · 好友点开链接可直接一键接力</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="regions">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>莱奥尼达六大区域定制全景图鉴</h2>
-            <p class="section-lead">覆盖 5 大郡县、4,854 处点位、57 座加油站与 14 家改装厂。支持加载同目录 assets/ 定制高清图并自带在线兜底。</p>
-          </div>
-        </div>
-        <div class="region-grid" id="regionGrid"></div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="mechanics">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>全玩法机制与全图门禁密码速查板</h2>
-            <p class="section-lead">顶部速查板汇总全图 8 组固定门禁、电脑与保险箱密码（含最新破译的 Black Eagle 军火库双密码与 Pelican Valley 三连密码），点击即可一键复制；下方收录 16 项核心机制与 1.002.001 补丁实测。</p>
-          </div>
-          <div class="segmented" role="tablist" aria-label="筛选玩法系统" id="mechFilterTabs">
-            <button type="button" role="tab" aria-selected="true" data-cat="all">全部 16 项</button>
-            <button type="button" role="tab" aria-selected="false" data-cat="economy">经济与劫案</button>
-            <button type="button" role="tab" aria-selected="false" data-cat="combat">战斗与档案</button>
-            <button type="button" role="tab" aria-selected="false" data-cat="weapons">武器与密码</button>
-            <button type="button" role="tab" aria-selected="false" data-cat="easter">隐藏彩蛋</button>
-          </div>
-        </div>
-        <div class="code-vault-strip" id="codeVaultStrip" aria-label="全图固定门禁与保险箱密码速查板">
-          <div class="code-vault-cell" data-code-id="black-eagle-door" data-next-label="Black Eagle 仓库保险箱 (031462)" data-next-href="./zh/codes/black-eagle-warehouse/#safe">
-            <div class="code-vault-head"><span class="code-vault-region">Balsero 军火库门禁</span><button type="button" class="text-action-btn" data-copy-pin="789987">复制密码</button></div>
-            <div class="code-vault-pin tabular">789987</div>
-            <div class="code-vault-reward">Black Eagle 仓库办公室门锁</div>
-            <div class="code-vault-note">靶场旁枪店后台瞄准对面靶纸读取，再叉车移箱拿 M306 TMR 步枪 · <a href="./zh/codes/black-eagle-warehouse/" class="text-action-btn" data-detail-slug="black-eagle-warehouse">完整图文详情 &#8594;</a></div>
-          </div>
-          <div class="code-vault-cell" data-code-id="black-eagle-safe" data-next-label="叉车移箱拿 M306 TMR 步枪" data-next-href="./zh/codes/black-eagle-warehouse/#m306">
-            <div class="code-vault-head"><span class="code-vault-region">Balsero 军火库保险箱</span><button type="button" class="text-action-btn" data-copy-pin="031462">复制密码</button></div>
-            <div class="code-vault-pin tabular">031462</div>
-            <div class="code-vault-reward">传奇手枪 Kalinga .50</div>
-            <div class="code-vault-note">进 789987 办公室看绿色便签店主母亲生日，首位的 0 不可省略 · <a href="./zh/codes/black-eagle-warehouse/#safe" class="text-action-btn" data-detail-slug="black-eagle-warehouse">排错与步骤 &#8594;</a></div>
-          </div>
-          <div class="code-vault-cell" data-code-id="pelican-valley" data-next-label="Pelican Valley 船屋门禁 (0212)" data-next-href="./zh/codes/pelican-valley/#boathouse">
-            <div class="code-vault-head"><span class="code-vault-region">Pelican Valley 电脑与保险箱</span><button type="button" class="text-action-btn" data-copy-pin="CLEAVES / 0072 / 0212">复制三连码</button></div>
-            <div class="code-vault-pin tabular">CLEAVES · 0072 · 0212</div>
-            <div class="code-vault-reward">传奇步枪 Crabshack VF5 + $8,000</div>
-            <div class="code-vault-note">先合屋外电闸，电脑输 CLEAVES，主保险箱输 0072，码头船屋输 0212 · <a href="./zh/codes/pelican-valley/" class="text-action-btn" data-detail-slug="pelican-valley">三连码详情 &#8594;</a></div>
-          </div>
-          <div class="code-vault-cell" data-code-id="big-pine-bunker" data-next-label="Big Pine 废弃地堡 (085355)" data-next-href="#mechanics">
-            <div class="code-vault-head"><span class="code-vault-region">Big Pine 废弃地堡</span><button type="button" class="text-action-btn" data-copy-pin="085355">复制密码</button></div>
-            <div class="code-vault-pin tabular">085355</div>
-            <div class="code-vault-reward">传奇突击步枪 Cold War 556</div>
-            <div class="code-vault-note">打开外部断路器后在主门键盘直接输入，无需集齐 3 张纸条</div>
-          </div>
-          <div class="code-vault-cell" data-code-id="sharktooth-door" data-next-label="Sharktooth 岛保险箱 (2975)" data-next-href="#mechanics">
-            <div class="code-vault-head"><span class="code-vault-region">Sharktooth 岛门禁</span><button type="button" class="text-action-btn" data-copy-pin="010317">复制密码</button></div>
-            <div class="code-vault-pin tabular">010317</div>
-            <div class="code-vault-reward">进入海岛隐藏密室</div>
-            <div class="code-vault-note">Leonida Keys 群岛探索固定门禁码，配合保险箱 2975 连续解锁</div>
-          </div>
-          <div class="code-vault-cell" data-code-id="sharktooth-safe" data-next-label="Sharktooth 岛保险箱 (2975)" data-next-href="#mechanics">
-            <div class="code-vault-head"><span class="code-vault-region">Sharktooth 岛保险箱</span><button type="button" class="text-action-btn" data-copy-pin="2975">复制密码</button></div>
-            <div class="code-vault-pin tabular">2975</div>
-            <div class="code-vault-reward">传奇手枪 Russo's 1992</div>
-            <div class="code-vault-note">输入 010317 进屋后开启保险箱，双主角永久共享</div>
-          </div>
-          <div class="code-vault-cell" data-code-id="tola-bay-pc" data-next-label="Tola Bay 电脑终端 (0612)" data-next-href="#mechanics">
-            <div class="code-vault-head"><span class="code-vault-region">Tola Bay 电脑终端</span><button type="button" class="text-action-btn" data-copy-pin="President Russo 0612">复制密码</button></div>
-            <div class="code-vault-pin tabular">0612</div>
-            <div class="code-vault-reward">President Russo 终端情报与战利品</div>
-            <div class="code-vault-note">Grassrivers 区域据点电脑输入 President Russo 0612 解锁</div>
-          </div>
-          <div class="code-vault-cell" data-code-id="port-gellhorn-ufo" data-next-label="Port Gellhorn 2314 研究设施" data-next-href="#mechanics">
-            <div class="code-vault-head"><span class="code-vault-region">Port Gellhorn 研究设施</span><button type="button" class="text-action-btn" data-copy-pin="2314">复制密码</button></div>
-            <div class="code-vault-pin tabular">2314</div>
-            <div class="code-vault-reward">永久生命 / 体力 / 聚焦上限加成</div>
-            <div class="code-vault-note">第 2 章起夜晚星光旅馆东侧目击 UFO 后，进南部设施输 2314 营救外星人</div>
-          </div>
-        </div>
-        <div class="mechanics-grid" id="mechanicsGrid"></div>
-      </div>
-    </section>
-
-    <section class="section" id="arsenal">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>极速超跑与传奇武器速查表</h2>
-            <p class="section-lead">全图 127 把黄色传奇武器双主角永久共享，切换页签直接对比极速超跑 Top 8 与 Port Gellhorn 全部 8 把传奇枪点位。</p>
-          </div>
-          <div class="segmented" role="tablist" aria-label="切换超跑或传奇武器表" id="arsenalTabs">
-            <button type="button" role="tab" aria-selected="true" data-arsenal="cars">极速超跑 Top 8</button>
-            <button type="button" role="tab" aria-selected="false" data-arsenal="weapons">Port Gellhorn 传奇武器 8 把</button>
-          </div>
-        </div>
-        <div class="table-wrap" id="arsenalTableWrap"></div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="chapters">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>五大章节 91 任务赚钱路线</h2>
-            <p class="section-lead">按当前游玩进度切换章节，速查防漏预警节点与当下最高效变现路径。</p>
-          </div>
-          <div class="segmented" role="tablist" aria-label="选择故事章节" id="chapterTabs">
-            <button type="button" role="tab" aria-selected="true" data-ch="1">第 1 章</button>
-            <button type="button" role="tab" aria-selected="false" data-ch="2">第 2 章</button>
-            <button type="button" role="tab" aria-selected="false" data-ch="3">第 3 章</button>
-            <button type="button" role="tab" aria-selected="false" data-ch="4">第 4 章</button>
-            <button type="button" role="tab" aria-selected="false" data-ch="5">第 5 章</button>
-          </div>
-        </div>
-        <div class="chapter-workbench" id="chapterPanel"></div>
-      </div>
-    </section>
-
-    <section class="section" id="checklist">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>100% 奖杯追踪与战绩海报生成器</h2>
-            <p class="section-lead">勾选已完成权重项，选择你的犯罪档案等级，一键导出高清 PNG 战绩海报分享到小红书、B 站或玩家群。</p>
-          </div>
-          <div class="controls-row">
-            <select class="sort-select" id="posterRankSelect" aria-label="选择战绩卡犯罪档案等级">
-              <option value="Professional">档案：Professional</option>
-              <option value="Hardened">档案：Hardened</option>
-              <option value="Violent">档案：Violent</option>
-              <option value="Psycho">档案：Psycho</option>
-              <option value="Irredeemable">档案：Irredeemable</option>
-            </select>
-            <span class="tabular" id="checklistSummaryText" style="font-weight:700;">已完成 0.0%</span>
-            <button type="button" class="btn-primary" id="downloadPosterBtn">下载战绩海报 PNG</button>
-            <button type="button" class="btn-secondary" id="resetChecklistBtn">重置进度</button>
-          </div>
-        </div>
-        <div class="progress-bar-wrap" aria-hidden="true">
-          <div class="progress-bar-fill" id="checklistProgressBar"></div>
-        </div>
-        <div class="checklist-grid" id="checklistGrid"></div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="lounge">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Vice Lounge 站内社交与聊天大厅</h2>
-            <p class="section-lead">100% 留在站内互动。游客免注册即可直接聊天、回复、点表情与传视频；站内 10 秒免费注册还可获得认证徽章并云端同步 100% 进度。</p>
-            <div class="cloud-status-line tabular" id="socialCloudBadge"></div>
-          </div>
-          <div class="lounge-identity-bar" id="loungeIdentityBar">
-            <span class="identity-status" id="loungeIdentityText">当前身份：游客模式（免注册直接玩）</span>
-            <button type="button" class="btn-secondary" id="loungeAccountBtn">登录 / 免费注册</button>
-          </div>
-        </div>
-
-        <div class="lounge-main-tabs" role="tablist" aria-label="切换社交大厅板块" id="loungeMainTabs">
-          <button type="button" role="tab" aria-selected="true" data-lounge-tab="chat" id="tabBtnChat">实时聊天室 <span class="tab-count tabular" id="tabCountChat">0</span></button>
-          <button type="button" role="tab" aria-selected="false" data-lounge-tab="posts" id="tabBtnPosts">攻略与视频广场 <span class="tab-count tabular" id="tabCountPosts">0</span></button>
-          <button type="button" role="tab" aria-selected="false" data-lounge-tab="squad" id="tabBtnSquad">车队与交友墙 <span class="tab-count tabular" id="tabCountSquad">0</span></button>
-        </div>
-
-        <div class="lounge-panel active" id="loungePanelChat" role="tabpanel">
-          <div class="chat-stage-head">
-            <div class="segmented" role="tablist" aria-label="切换聊天频道" id="chatChannelTabs">
-              <button type="button" role="tab" aria-selected="true" data-ch="#开荒互助">#开荒互助</button>
-              <button type="button" role="tab" aria-selected="false" data-ch="#彩蛋破译">#彩蛋破译</button>
-              <button type="button" role="tab" aria-selected="false" data-ch="#晒车拍照">#晒车拍照</button>
-              <button type="button" role="tab" aria-selected="false" data-ch="#车队预招">#车队预招</button>
-            </div>
-            <div class="chat-live-stat tabular" id="chatLiveStat"></div>
-          </div>
-          <div class="chat-stage">
-            <div class="chat-messages chat-messages-lg" id="chatMessages"></div>
-            <div class="chat-reply-bar" id="chatReplyBar" hidden>
-              <span id="chatReplyText"></span>
-              <button type="button" class="text-action-btn" id="cancelReplyBtn">取消回复</button>
-            </div>
-            <form class="chat-form" id="chatForm">
-              <input type="text" class="chat-input" id="chatAuthorInput" placeholder="昵称（免注册）" style="max-width:140px;" required maxlength="28">
-              <input type="text" class="chat-input" id="chatTextInput" placeholder="发一条消息到当前频道，点击上方消息可引用回复..." required maxlength="480">
-              <button type="submit" class="btn-primary">发送</button>
-            </form>
-          </div>
-        </div>
-
-        <div class="lounge-panel" id="loungePanelPosts" role="tabpanel" hidden>
-          <div class="lounge-subbar">
-            <div class="segmented" role="tablist" aria-label="筛选社区投稿分类" id="communityFilterTabs">
-              <button type="button" role="tab" aria-selected="true" data-post-cat="all">全部投稿</button>
-              <button type="button" role="tab" aria-selected="false" data-post-cat="赚钱路线">赚钱路线</button>
-              <button type="button" role="tab" aria-selected="false" data-post-cat="隐藏彩蛋">隐藏彩蛋</button>
-              <button type="button" role="tab" aria-selected="false" data-post-cat="开荒避坑">开荒避坑</button>
-            </div>
-            <div class="controls-row">
-              <button type="button" class="btn-primary" id="panelPublishBtn">+ 上传攻略 / 站内视频</button>
-              <button type="button" class="btn-secondary" id="exportJsonBtn">导出 JSON</button>
-            </div>
-          </div>
-          <div class="creator-spotlight" id="creatorSpotlight" aria-label="本周精选创作者榜"></div>
-          <div id="communityList"></div>
-        </div>
-
-        <div class="lounge-panel" id="loungePanelSquad" role="tabpanel" hidden>
-          <div class="lounge-subbar">
-            <div class="segmented" role="tablist" aria-label="按平台筛选玩家" id="friendPlatformTabs">
-              <button type="button" role="tab" aria-selected="true" data-plat="all">全部平台</button>
-              <button type="button" role="tab" aria-selected="false" data-plat="PS5">PS5</button>
-              <button type="button" role="tab" aria-selected="false" data-plat="Xbox">Xbox</button>
-              <button type="button" role="tab" aria-selected="false" data-plat="PC">PC 预备队</button>
-            </div>
-            <button type="button" class="btn-primary" id="openFriendBtn">+ 登记我的游戏名片</button>
-          </div>
-          <div class="friend-grid" id="friendList"></div>
         </div>
       </div>
     </section>
@@ -756,6 +407,7 @@
   </aside>
 
   <div class="floating-social-dock" id="floatingDock" aria-label="快捷社交与反馈入口">
+    <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="返回顶部">&#8593;</button>
     <button type="button" class="dock-btn dock-btn-feedback" id="dockFeedbackBtn">提建议</button>
     <button type="button" class="dock-btn dock-btn-chat" id="dockChatBtn"><span class="pulse-dot" aria-hidden="true"></span><span id="dockChatLabel">聊天室</span><span class="dock-badge tabular" id="dockChatCount">0</span></button>
     <button type="button" class="dock-btn dock-btn-post" id="dockPublishBtn">+ 传视频攻略</button>

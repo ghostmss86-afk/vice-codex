@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GTA 6 莱奥尼达六大区域定制全景图鉴与五大章节 91 任务赚钱路线、防漏预警速查。">
+  <link rel="canonical" href="https://vice-codex.ghostmss86.workers.dev/regions/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vice-codex.ghostmss86.workers.dev/regions/">
+  <meta property="og:title" content="莱奥尼达六大区域与五大章节路线 - 罪城全书 VICE CODEX">
+  <meta property="og:description" content="GTA 6 莱奥尼达六大区域定制全景图鉴与五大章节 91 任务赚钱路线、防漏预警速查。">
+  <meta property="og:image" content="https://vice-codex.ghostmss86.workers.dev/assets/vice-city.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>莱奥尼达六大区域与五大章节路线 - 罪城全书 VICE CODEX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-page="regions" data-base="..">
+  <header class="site-header solid-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="../" class="brand-wordmark">罪城全书 <span>VICE CODEX</span></a>
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="../videos/" data-nav="videos">70 视频库</a></li>
+          <li><a href="../sweep/" data-nav="sweep">第二屏工具</a></li>
+          <li><a href="../regions/" data-nav="regions" class="active" aria-current="page">六大区域</a></li>
+          <li><a href="../mechanics/" data-nav="mechanics">机制密码</a></li>
+          <li><a href="../arsenal/" data-nav="arsenal">超跑武器</a></li>
+          <li><a href="../checklist/" data-nav="checklist">100% 战绩卡</a></li>
+          <li><a href="../lounge/" data-nav="lounge" class="nav-link-social">社交聊天</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="lang-toggle" id="langToggleBtn" aria-label="切换中英文">EN</button>
+        <button type="button" class="search-trigger" id="openSearchBtn">搜索 Cmd+K</button>
+        <button type="button" class="spoiler-toggle" id="spoilerToggle" aria-pressed="false">防剧透：关</button>
+        <button type="button" class="account-btn" id="openAccountBtn">登录 / 游客</button>
+        <button type="button" class="btn-primary" id="openPublishBtn">发布攻略</button>
+        <button type="button" class="menu-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="mobileNav">菜单</button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航">
+      <a href="../videos/" data-nav="videos">70 条高流量视频（无限滚动流）</a>
+      <a href="../sweep/" data-nav="sweep">区域扫荡、销赃计算与三站接力</a>
+      <a href="../regions/" data-nav="regions" class="active" aria-current="page">莱奥尼达六大区域与五大章节</a>
+      <a href="../mechanics/" data-nav="mechanics">全玩法机制与 8 组门禁密码</a>
+      <a href="../arsenal/" data-nav="arsenal">极速超跑与传奇武器榜</a>
+      <a href="../checklist/" data-nav="checklist">100% 奖杯追踪与战绩海报</a>
+      <a href="../lounge/" data-nav="lounge" class="nav-link-social">社交聊天与交友大厅</a>
+      <div class="mobile-nav-tools">
+        <button type="button" class="btn-secondary" id="mobileAccountBtn">登录 / 游客</button>
+        <button type="button" class="btn-secondary" id="mobileLangToggleBtn">EN</button>
+        <button type="button" class="btn-secondary" id="mobileSpoilerToggle" aria-pressed="false">防剧透：关</button>
+        <button type="button" class="btn-secondary" id="mobileSearchBtn">全站搜索</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="subpage-main">
+    <div class="resume-next-bar" id="resumeNextBar" hidden aria-label="上次保存的下一步"></div>
+    <section class="section subpage-section" id="regions">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>莱奥尼达六大区域定制全景图鉴</h2>
+            <p class="section-lead">覆盖 5 大郡县、4,854 处点位、57 座加油站与 14 家改装厂。支持加载同目录 assets/ 定制高清图并自带在线兜底。</p>
+          </div>
+        </div>
+        <div class="region-grid" id="regionGrid"></div>
+      </div>
+    </section>
+
+
+    <section class="section section-alt" id="chapters">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>五大章节 91 任务赚钱路线</h2>
+            <p class="section-lead">按当前游玩进度切换章节，速查防漏预警节点与当下最高效变现路径。</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="选择故事章节" id="chapterTabs">
+            <button type="button" role="tab" aria-selected="true" data-ch="1">第 1 章</button>
+            <button type="button" role="tab" aria-selected="false" data-ch="2">第 2 章</button>
+            <button type="button" role="tab" aria-selected="false" data-ch="3">第 3 章</button>
+            <button type="button" role="tab" aria-selected="false" data-ch="4">第 4 章</button>
+            <button type="button" role="tab" aria-selected="false" data-ch="5">第 5 章</button>
+          </div>
+        </div>
+        <div class="chapter-workbench" id="chapterPanel"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>罪城全书 VICE CODEX v8.1 / MIT 开源攻略生态 · <button type="button" class="text-action-btn" id="footerFeedbackBtn">提建议与反馈</button></span>
+      <span>已收录 70 条实测高流量视频、中英双语切换、8 组全图门禁密码速查板与 6 大区域定制视觉</span>
+    </div>
+  </footer>
+
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="站内视频播放器" aria-hidden="true">
+    <div class="video-modal-stage">
+      <div class="video-iframe-wrap" id="videoIframeWrap"></div>
+    </div>
+    <div class="video-modal-side">
+      <div class="video-modal-info">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
+          <h3 id="vmTitle">视频标题</h3>
+          <button type="button" class="btn-secondary" id="closeVideoModalBtn">关闭</button>
+        </div>
+        <div id="vmMeta" class="tabular" style="font-size:var(--text-sm); color:var(--accent-gold);"></div>
+        <p id="vmNote" style="font-size:var(--text-sm); color:var(--text-muted);"></p>
+        <button type="button" id="vmShareBtn" class="text-action-btn" style="align-self:flex-start;">复制本站视频直达链接</button>
+        <div class="vm-related-box" id="vmRelatedWrap">
+          <div class="vm-related-title" id="vmRelatedTitle">看完连推 · 同类高热度视频</div>
+          <div class="vm-related-list" id="vmRelatedList"></div>
+        </div>
+      </div>
+      <div class="drawer-body" style="padding:1rem 1.4rem;">
+        <div id="vmCommentList" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+        <form id="vmCommentForm" style="display:flex; flex-direction:column; gap:0.65rem; margin-top:auto; padding-top:0.85rem; border-top:1px solid var(--hairline);">
+          <input type="text" class="chat-input" id="vmCommentAuthor" placeholder="你的昵称" required maxlength="30">
+          <div class="chat-form">
+            <input type="text" class="chat-input" id="vmCommentText" placeholder="发表对这条攻略的实测评论..." required>
+            <button type="submit" class="btn-primary">发表</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="全站聚合搜索" aria-hidden="true">
+    <div class="search-modal-input-wrap">
+      <input type="search" class="search-modal-input" id="globalSearchInput" placeholder="搜索 70 条视频、789987、031462、CLEAVES、2314、085355、Emerus 或传奇武器...">
+      <button type="button" class="btn-secondary" id="closeSearchBtn">关闭</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <aside class="drawer" id="publishDrawer" aria-label="发布新攻略" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>发布攻略或视频到社区流</h3>
+      <button type="button" class="btn-secondary" data-close-drawer>关闭</button>
+    </div>
+    <form class="drawer-body" id="publishForm">
+      <div class="field"><label for="postTitle">攻略标题</label><input type="text" id="postTitle" required maxlength="90" placeholder="例如：Big Pine 地堡 085355 速拿 Cold War 556"></div>
+      <div class="field"><label for="postAuthor">署名 / GitHub ID</label><input type="text" id="postAuthor" required maxlength="32" placeholder="@ViceRunner"></div>
+      <div class="field"><label for="postCategory">所属分类</label><select id="postCategory"><option value="赚钱路线">赚钱路线</option><option value="隐藏彩蛋">隐藏彩蛋</option><option value="开荒避坑">开荒避坑</option></select></div>
+      <div class="field"><label for="postVideoUrl">可选 YouTube 链接（自动生成高清封面）</label><input type="url" id="postVideoUrl" placeholder="https://www.youtube.com/watch?v=..."></div>
+      <div class="field"><label for="postContent">实战步骤与避坑要点</label><textarea id="postContent" required placeholder="写清触发地点、前置条件与操作细节..."></textarea></div>
+      <div class="drawer-foot" style="padding:0.75rem 0 0; border-top:0;">
+        <button type="button" class="btn-secondary" data-close-drawer>取消</button>
+        <button type="submit" class="btn-primary">发布攻略</button>
+      </div>
+    </form>
+  </aside>
+
+  <aside class="drawer" id="commentDrawer" aria-label="评论讨论抽屉" aria-hidden="true">
+    <div class="drawer-head">
+      <h3 id="commentDrawerTitle">评论讨论</h3>
+      <button type="button" class="btn-secondary" data-close-drawer>关闭</button>
+    </div>
+    <div class="drawer-body">
+      <div id="commentList" style="display:flex; flex-direction:column; gap:0.85rem;"></div>
+      <form id="commentForm" style="display:flex; flex-direction:column; gap:0.75rem; margin-top:auto; padding-top:1rem; border-top:1px solid var(--hairline);">
+        <div class="field"><label for="commentAuthor">你的昵称</label><input type="text" id="commentAuthor" required maxlength="30" placeholder="例如：@OceanDrive"></div>
+        <div class="field"><label for="commentBody">补充实测经验或提问</label><textarea id="commentBody" required placeholder="输入你的评论..." style="min-height:84px;"></textarea></div>
+        <button type="submit" class="btn-primary">发表评论</button>
+      </form>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="friendDrawer" aria-label="登记交友名片" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>登记我的游戏交友名片</h3>
+      <button type="button" class="btn-secondary" data-close-drawer>关闭</button>
+    </div>
+    <form class="drawer-body" id="friendForm">
+      <div class="field"><label for="friendGameId">PSN / Xbox / Steam ID</label><input type="text" id="friendGameId" required maxlength="36" placeholder="例如：VicePilot_86"></div>
+      <div class="field"><label for="friendPlatform">平台</label><select id="friendPlatform"><option value="PS5">PS5</option><option value="Xbox">Xbox</option><option value="PC">PC 预备队</option></select></div>
+      <div class="field"><label for="friendNote">常玩方向与在线时段</label><input type="text" id="friendNote" required maxlength="60" placeholder="每晚 21:00 后，主攻 100% 收集与彩蛋破译"></div>
+      <div class="drawer-foot" style="padding:0.75rem 0 0; border-top:0;">
+        <button type="button" class="btn-secondary" data-close-drawer>取消</button>
+        <button type="submit" class="btn-primary">保存名片</button>
+      </div>
+    </form>
+  </aside>
+
+  <div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-label="站内账号与游客身份" aria-hidden="true">
+    <div class="drawer-head">
+      <h3 id="authModalTitle">站内账号 / 游客身份</h3>
+      <button type="button" class="btn-secondary" id="closeAuthModalBtn">关闭</button>
+    </div>
+    <div class="drawer-body">
+      <div id="authGuestView">
+        <div class="segmented" role="tablist" aria-label="选择登录或注册" id="authModeTabs" style="margin-bottom:1rem;">
+          <button type="button" role="tab" aria-selected="true" data-auth-mode="register">10 秒站内注册</button>
+          <button type="button" role="tab" aria-selected="false" data-auth-mode="login">老玩家登录</button>
+          <button type="button" role="tab" aria-selected="false" data-auth-mode="guest">免注册游客设置</button>
+        </div>
+        <form id="authRegisterForm" class="auth-form-stack">
+          <p class="auth-hint">注册后立即获得认证徽章 ✓，换设备登录自动同步 100% 奖杯与区域扫荡进度，无需填邮箱。</p>
+          <div class="field"><label for="regUsername">站内用户名（2-24 字符）</label><input type="text" id="regUsername" required minlength="2" maxlength="24" placeholder="例如：VicePilot86"></div>
+          <div class="field"><label for="regPassword">设置密码（至少 4 位）</label><input type="password" id="regPassword" required minlength="4" maxlength="48" placeholder="仅加密存储，支持跨设备找回进度"></div>
+          <div class="calc-grid">
+            <div class="field"><label for="regPlatform">常用平台</label><select id="regPlatform"><option value="PS5">PS5</option><option value="Xbox">Xbox</option><option value="PC">PC 预备队</option></select></div>
+            <div class="field"><label for="regColor">头像徽章色</label><select id="regColor"><option value="#FF5A36">罪城落日橙</option><option value="#2EC4B6">海滨青绿</option><option value="#F5B041">霓虹琥珀金</option><option value="#A855F7">夜店霓虹紫</option><option value="#38BDF8">迈阿密晴空蓝</option></select></div>
+          </div>
+          <button type="submit" class="btn-primary">免费注册并同步当前进度</button>
+        </form>
+        <form id="authLoginForm" class="auth-form-stack" hidden>
+          <p class="auth-hint">输入你的站内用户名和密码，立刻恢复专属徽章与云端 100% 进度。</p>
+          <div class="field"><label for="loginUsername">站内用户名</label><input type="text" id="loginUsername" required maxlength="24" placeholder="例如：VicePilot86"></div>
+          <div class="field"><label for="loginPassword">密码</label><input type="password" id="loginPassword" required maxlength="48" placeholder="输入密码"></div>
+          <button type="submit" class="btn-primary">登录并拉取云端进度</button>
+        </form>
+        <form id="authGuestForm" class="auth-form-stack" hidden>
+          <p class="auth-hint">不想注册也能用全部社交功能！设一个游客昵称，聊天、回复、点表情和传视频都会自动记住。</p>
+          <div class="field"><label for="guestHandleInput">游客昵称</label><input type="text" id="guestHandleInput" required maxlength="24" placeholder="例如：@OceanGuest"></div>
+          <div class="field"><label for="guestPlatformInput">常用平台</label><select id="guestPlatformInput"><option value="PS5">PS5</option><option value="Xbox">Xbox</option><option value="PC">PC 预备队</option></select></div>
+          <button type="submit" class="btn-primary">保存游客身份</button>
+        </form>
+      </div>
+      <div id="authMemberView" hidden>
+        <div class="member-profile-card" id="memberProfileCard"></div>
+        <div class="auth-member-actions">
+          <button type="button" class="btn-primary" id="syncProgressNowBtn">立即同步进度到云端</button>
+          <button type="button" class="btn-secondary" id="logoutBtn">退出登录（切回游客）</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="drawer" id="feedbackDrawer" aria-label="网站建议与反馈" aria-hidden="true">
+    <div class="drawer-head">
+      <h3 id="feedbackDrawerTitle">给网站提建议 / 反馈优化方案</h3>
+      <button type="button" class="btn-secondary" data-close-drawer>关闭</button>
+    </div>
+    <form class="drawer-body" id="feedbackForm">
+      <p class="auth-hint" id="feedbackDrawerHint">无论是新功能点子、界面优化方案、攻略纠错还是 Bug，提交后会直接进入站长收件箱并同步通知站长。</p>
+      <div class="field"><label for="feedbackCategory">反馈类型</label><select id="feedbackCategory"><option value="功能建议">功能建议 / 新玩法</option><option value="界面优化">界面与体验优化</option><option value="攻略纠错">攻略与密码纠错</option><option value="Bug 反馈">Bug / 异常反馈</option></select></div>
+      <div class="field"><label for="feedbackAuthor">你的称呼（选填）</label><input type="text" id="feedbackAuthor" maxlength="32" placeholder="例如：@VicePlayer（不填则匿名）"></div>
+      <div class="field"><label for="feedbackContact">联系方式（选填，方便回复你）</label><input type="text" id="feedbackContact" maxlength="64" placeholder="邮箱 / X 账号 / 微信（仅站长可见）"></div>
+      <div class="field"><label for="feedbackMessage">详细建议或优化方案</label><textarea id="feedbackMessage" required maxlength="2000" placeholder="说说你希望增加什么功能、哪里体验不够顺手，或者发现了什么问题..."></textarea></div>
+      <div class="drawer-foot" style="padding:0.75rem 0 0; border-top:0;">
+        <button type="button" class="btn-secondary" data-close-drawer>取消</button>
+        <button type="submit" class="btn-primary" id="feedbackSubmitBtn">发送给站长</button>
+      </div>
+    </form>
+  </aside>
+
+  <aside class="drawer" id="stuckDrawer" aria-label="就地卡点与失效回报" aria-hidden="true">
+    <div class="drawer-head">
+      <h3 id="stuckDrawerTitle">卡在哪一步？就地反馈</h3>
+      <button type="button" class="btn-secondary" data-close-drawer>关闭</button>
+    </div>
+    <form class="drawer-body" id="stuckForm">
+      <div class="stuck-target-badge" id="stuckTargetBadge">当前点位</div>
+      <input type="hidden" id="stuckTargetKey" value="">
+      <input type="hidden" id="stuckTargetName" value="">
+      <div class="field">
+        <label id="stuckReasonLabel">选择最接近的情况（自动带入当前地点）</label>
+        <div class="stuck-radio-group" id="stuckRadioGroup">
+          <label class="stuck-radio-item"><input type="radio" name="homeStuckReason" value="门打不开 / 密码无效" checked><span>门打不开 / 密码无效</span></label>
+          <label class="stuck-radio-item"><input type="radio" name="homeStuckReason" value="前置条件未触发"><span>前置条件未触发</span></label>
+          <label class="stuck-radio-item"><input type="radio" name="homeStuckReason" value="奖励不同 / 已被补丁改掉"><span>奖励不同 / 已被补丁改掉</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="stuckPlatform" id="stuckPlatLabel">你的游玩平台</label>
+        <select id="stuckPlatform">
+          <option value="PS5">PS5</option>
+          <option value="Xbox Series X|S">Xbox Series X|S</option>
+          <option value="PC / 其他">PC / 其他</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="stuckNote" id="stuckNoteLabel">补充一句细节或版本号（选填）</label>
+        <textarea id="stuckNote" maxlength="400" placeholder="例如：Update 1.002.001 试了两次没反应 / 版本不清楚..." style="min-height:80px;"></textarea>
+      </div>
+      <div class="drawer-foot" style="padding:0.75rem 0 0; border-top:0;">
+        <button type="button" class="btn-secondary" data-close-drawer>取消</button>
+        <button type="submit" class="btn-primary" id="stuckSubmitBtn">提交卡点报告</button>
+      </div>
+    </form>
+  </aside>
+
+  <div class="floating-social-dock" id="floatingDock" aria-label="快捷社交与反馈入口">
+    <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="返回顶部">&#8593;</button>
+    <button type="button" class="dock-btn dock-btn-feedback" id="dockFeedbackBtn">提建议</button>
+    <button type="button" class="dock-btn dock-btn-chat" id="dockChatBtn"><span class="pulse-dot" aria-hidden="true"></span><span id="dockChatLabel">聊天室</span><span class="dock-badge tabular" id="dockChatCount">0</span></button>
+    <button type="button" class="dock-btn dock-btn-post" id="dockPublishBtn">+ 传视频攻略</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../cloud-config.js"></script>
+  <script src="../supabase-sync.js"></script>
+  <script src="../i18n-en.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>

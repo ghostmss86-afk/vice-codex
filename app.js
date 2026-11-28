@@ -1,14 +1,27 @@
+const CURRENT_PAGE = (document.body && document.body.dataset.page) || 'home';
+const BASE_PATH = (document.body && document.body.dataset.base) || '.';
+function withBase(p) {
+  if (!p || /^(https?:|#|\/|mailto:|data:)/.test(p)) return p;
+  const clean = p.replace(/^\.\//, '');
+  return BASE_PATH === '.' ? './' + clean : BASE_PATH + '/' + clean;
+}
+function pageUrl(page, hash) {
+  const base = page === 'home' ? (BASE_PATH === '.' ? './' : BASE_PATH + '/') : (BASE_PATH === '.' ? './' + page + '/' : BASE_PATH + '/' + page + '/');
+  return hash ? base + hash : base;
+}
+function onEl(id, evt, fn) { const el = document.getElementById(id); if (el) el.addEventListener(evt, fn); return el; }
+
 const HERO_SLIDES = [
-  { id: 'hero-1', order: 1, views24h: 3953074, engagement: 0.96, freshness: 1.0, sponsored: false, tag: '热度榜首 / 70 条视频站内播放', title: '罪恶都市黄昏海滨全玩法百科', desc: '收录 70 条实测高播放视频、8 组全图门禁密码速查板、6 大区域扫荡清单与 127 传奇武器点位，主机第二屏常驻工具站。', ctaText: '浏览 70 条实战视频', ctaHref: '#videos', image: 'assets/vice-city.jpg', fallback: 'https://vice6map.com/assets/screenshots/vice-city-ocean-drive.jpg', shortTitle: '罪恶都市海滨' },
-  { id: 'hero-2', order: 2, views24h: 1580000, engagement: 0.94, freshness: 0.98, sponsored: false, tag: 'Port Gellhorn 扫荡专题', title: '8 把传奇武器与 UFO 2314 永久加成', desc: '树顶沙发左轮、4 组固定地堡密码与星光旅馆 UFO 营救，一键进入区域扫荡模式逐项勾选。', ctaText: '打开区域扫荡工作台', ctaHref: '#sweep', image: 'assets/port-gellhorn.jpg', fallback: 'https://preview.redd.it/absolutely-breathtaking-screenshot-of-ambrosia-from-gta-6-v0-k78ocmce05af1.jpeg?auto=webp&s=d7c4ff612e7d52f2c3e4f6799ad3fb1c522d855d', shortTitle: 'Port Gellhorn 扫荡' },
-  { id: 'hero-3', order: 3, views24h: 1227918, engagement: 0.93, freshness: 0.96, sponsored: false, tag: 'Leonida Keys 开荒防漏', title: '第一章离岛前绝不能漏的隐藏收集', desc: 'Tourist Trap 任务会清空 Jason 旧宅与现金，先去卧室地板藏钱并领完门口信箱赏金。', ctaText: '查看章节避坑路线', ctaHref: '#chapters', image: 'assets/leonida-keys.jpg', fallback: 'https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_Beach_landscape.0419q._86ukpt.jpg?akim=1&imdensity=1&imwidth=3840', shortTitle: '群岛开荒防漏' },
-  { id: 'hero-4', order: 4, views24h: 1040000, engagement: 0.91, freshness: 0.93, sponsored: false, tag: 'Grassrivers 湿地探索', title: '臭鼬猿、巨型变异蟹与水下秘宝', desc: '深入草河沼泽追踪夜间怪谈生物与 33 处水下探索，出发前记得查清油量与后备箱配枪。', ctaText: '查看隐藏彩蛋解析', ctaHref: '#mechanics', image: 'assets/grassrivers.jpg', fallback: 'https://i.redd.it/lf1754vhgw3f1.jpeg', shortTitle: '草河湿地怪谈' },
-  { id: 'hero-5', order: 5, views24h: 960000, engagement: 0.89, freshness: 0.92, sponsored: false, tag: 'Mount Kalaga 峡谷', title: '100% 奖杯追踪与战绩海报一键生成', desc: '勾选 12 项核心白金权重，一键导出高清 PNG 战绩卡晒给好友，自带双主角犯罪档案评级。', ctaText: '生成我的战绩海报', ctaHref: '#checklist', image: 'assets/mount-kalaga.jpg', fallback: 'https://i.redd.it/lf1754vhgw3f1.jpeg', shortTitle: '100% 战绩海报' },
-  { id: 'hero-6', order: 6, views24h: 910000, engagement: 0.90, freshness: 0.95, sponsored: false, tag: '劫案利润决策器', title: '从第 1 章到第 4 章 20 万金库最优路线', desc: '实测 Yasmani 与 Tyrone 销赃差价，结合 8 袋厢车与双人传袋算出单趟最高净收益。', ctaText: '打开销赃计算器', ctaHref: '#sweep', image: 'assets/heist-vault.jpg', fallback: 'https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_Beach_landscape.0419q._86ukpt.jpg?akim=1&imdensity=1&imwidth=3840', shortTitle: '劫案销赃计算器' },
+  { id: 'hero-1', order: 1, views24h: 3953074, engagement: 0.96, freshness: 1.0, sponsored: false, tag: '热度榜首 / 70 条视频站内播放', title: '罪恶都市黄昏海滨全玩法百科', desc: '收录 70 条实测高播放视频、8 组全图门禁密码速查板、6 大区域扫荡清单与 127 传奇武器点位，主机第二屏常驻工具站。', ctaText: '进入视频信息流', ctaHref: './videos/', image: 'assets/vice-city.jpg', fallback: 'https://vice6map.com/assets/screenshots/vice-city-ocean-drive.jpg', shortTitle: '罪恶都市海滨' },
+  { id: 'hero-2', order: 2, views24h: 1580000, engagement: 0.94, freshness: 0.98, sponsored: false, tag: 'Port Gellhorn 扫荡专题', title: '8 把传奇武器与 UFO 2314 永久加成', desc: '树顶沙发左轮、4 组固定地堡密码与星光旅馆 UFO 营救，一键进入区域扫荡模式逐项勾选。', ctaText: '打开区域扫荡工作台', ctaHref: './sweep/', image: 'assets/port-gellhorn.jpg', fallback: 'https://preview.redd.it/absolutely-breathtaking-screenshot-of-ambrosia-from-gta-6-v0-k78ocmce05af1.jpeg?auto=webp&s=d7c4ff612e7d52f2c3e4f6799ad3fb1c522d855d', shortTitle: 'Port Gellhorn 扫荡' },
+  { id: 'hero-3', order: 3, views24h: 1227918, engagement: 0.93, freshness: 0.96, sponsored: false, tag: 'Leonida Keys 开荒防漏', title: '第一章离岛前绝不能漏的隐藏收集', desc: 'Tourist Trap 任务会清空 Jason 旧宅与现金，先去卧室地板藏钱并领完门口信箱赏金。', ctaText: '查看章节避坑路线', ctaHref: './regions/#chapters', image: 'assets/leonida-keys.jpg', fallback: 'https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_Beach_landscape.0419q._86ukpt.jpg?akim=1&imdensity=1&imwidth=3840', shortTitle: '群岛开荒防漏' },
+  { id: 'hero-4', order: 4, views24h: 1040000, engagement: 0.91, freshness: 0.93, sponsored: false, tag: 'Grassrivers 湿地探索', title: '臭鼬猿、巨型变异蟹与水下秘宝', desc: '深入草河沼泽追踪夜间怪谈生物与 33 处水下探索，出发前记得查清油量与后备箱配枪。', ctaText: '查看隐藏彩蛋解析', ctaHref: './mechanics/', image: 'assets/grassrivers.jpg', fallback: 'https://i.redd.it/lf1754vhgw3f1.jpeg', shortTitle: '草河湿地怪谈' },
+  { id: 'hero-5', order: 5, views24h: 960000, engagement: 0.89, freshness: 0.92, sponsored: false, tag: 'Mount Kalaga 峡谷', title: '100% 奖杯追踪与战绩海报一键生成', desc: '勾选 12 项核心白金权重，一键导出高清 PNG 战绩卡晒给好友，自带双主角犯罪档案评级。', ctaText: '生成我的战绩海报', ctaHref: './checklist/', image: 'assets/mount-kalaga.jpg', fallback: 'https://i.redd.it/lf1754vhgw3f1.jpeg', shortTitle: '100% 战绩海报' },
+  { id: 'hero-6', order: 6, views24h: 910000, engagement: 0.90, freshness: 0.95, sponsored: false, tag: '劫案利润决策器', title: '从第 1 章到第 4 章 20 万金库最优路线', desc: '实测 Yasmani 与 Tyrone 销赃差价，结合 8 袋厢车与双人传袋算出单趟最高净收益。', ctaText: '打开销赃计算器', ctaHref: './sweep/', image: 'assets/heist-vault.jpg', fallback: 'https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_Beach_landscape.0419q._86ukpt.jpg?akim=1&imdensity=1&imwidth=3840', shortTitle: '劫案销赃计算器' },
   { id: 'hero-7', order: 7, views24h: 850000, engagement: 0.88, freshness: 0.95, sponsored: true, tag: '原生赞助席位 / 品牌示范', title: 'Ambrosia 夜幕与主机外设推荐通道', desc: '此焦点位支持热度算法与原生商业赞助混排，零弹窗干扰，助力开源攻略站长期运营。', ctaText: '查看硬件与赞助方案', ctaHref: '#sponsor', image: 'assets/ambrosia.jpg', fallback: 'https://preview.redd.it/absolutely-breathtaking-screenshot-of-ambrosia-from-gta-6-v0-k78ocmce05af1.jpeg?auto=webp&s=d7c4ff612e7d52f2c3e4f6799ad3fb1c522d855d', shortTitle: 'Ambrosia 夜幕' },
-  { id: 'hero-8', order: 8, views24h: 820000, engagement: 0.92, freshness: 0.94, sponsored: false, tag: '极速超跑实测榜', title: 'Thrax 9.2 极速与免费黑寡妇 Emerus', desc: '对比全作 Top 8 极速超跑圈速与刷车点，第 3 章用切割工具在码头集装箱直接免费开走。', ctaText: '查看超跑与武器榜', ctaHref: '#arsenal', image: 'assets/supercars-meet.jpg', fallback: 'https://vice6map.com/assets/screenshots/vice-city-ocean-drive.jpg', shortTitle: '极速超跑车聚' },
-  { id: 'hero-9', order: 9, views24h: 790000, engagement: 0.91, freshness: 0.93, sponsored: false, tag: '8 组全图门禁密码速查', title: 'Balsero 军火库与四大隐藏地堡密码', desc: '一键复制 789987 / 031462 / CLEAVES / 085355 等全部固定密码，含玩家实时补丁有效验证。', ctaText: '直达密码速查板', ctaHref: '#mechanics', image: 'assets/bunker-armory.jpg', fallback: 'https://preview.redd.it/absolutely-breathtaking-screenshot-of-ambrosia-from-gta-6-v0-k78ocmce05af1.jpeg?auto=webp&s=d7c4ff612e7d52f2c3e4f6799ad3fb1c522d855d', shortTitle: '地堡军火密码' },
-  { id: 'hero-10', order: 10, views24h: 760000, engagement: 0.90, freshness: 0.92, sponsored: false, tag: '1980s 复古罪城彩蛋', title: '12 座变电站与汤米花衬衫传送门', desc: '登顶 Key Lento 无线电塔后按 LIFE IS PASSING ME BY 顺序踩点，重返 1980 年代霓虹罪城。', ctaText: '进入玩家实时聊天室', ctaHref: '#lounge', image: 'assets/retro-vice.jpg', fallback: 'https://vice6map.com/assets/screenshots/vice-city-ocean-drive.jpg', shortTitle: '1980s 复古罪城' }
+  { id: 'hero-8', order: 8, views24h: 820000, engagement: 0.92, freshness: 0.94, sponsored: false, tag: '极速超跑实测榜', title: 'Thrax 9.2 极速与免费黑寡妇 Emerus', desc: '对比全作 Top 8 极速超跑圈速与刷车点，第 3 章用切割工具在码头集装箱直接免费开走。', ctaText: '查看超跑与武器榜', ctaHref: './arsenal/', image: 'assets/supercars-meet.jpg', fallback: 'https://vice6map.com/assets/screenshots/vice-city-ocean-drive.jpg', shortTitle: '极速超跑车聚' },
+  { id: 'hero-9', order: 9, views24h: 790000, engagement: 0.91, freshness: 0.93, sponsored: false, tag: '8 组全图门禁密码速查', title: 'Balsero 军火库与四大隐藏地堡密码', desc: '一键复制 789987 / 031462 / CLEAVES / 085355 等全部固定密码，含玩家实时补丁有效验证。', ctaText: '直达密码速查板', ctaHref: './mechanics/', image: 'assets/bunker-armory.jpg', fallback: 'https://preview.redd.it/absolutely-breathtaking-screenshot-of-ambrosia-from-gta-6-v0-k78ocmce05af1.jpeg?auto=webp&s=d7c4ff612e7d52f2c3e4f6799ad3fb1c522d855d', shortTitle: '地堡军火密码' },
+  { id: 'hero-10', order: 10, views24h: 760000, engagement: 0.90, freshness: 0.92, sponsored: false, tag: '1980s 复古罪城彩蛋', title: '12 座变电站与汤米花衬衫传送门', desc: '登顶 Key Lento 无线电塔后按 LIFE IS PASSING ME BY 顺序踩点，重返 1980 年代霓虹罪城。', ctaText: '进入玩家实时聊天室', ctaHref: './lounge/', image: 'assets/retro-vice.jpg', fallback: 'https://vice6map.com/assets/screenshots/vice-city-ocean-drive.jpg', shortTitle: '1980s 复古罪城' }
 ];
 
 const VIDEOS = [
@@ -264,7 +277,7 @@ function formatViews(n) {
 
 const state = {
   lang: detectDefaultLang(),
-  heroSort: 'heat', heroIndex: 0, videoCat: 'all', videoSort: 'heat', videoQuery: '', videoLimit: 12,
+  heroSort: 'heat', heroIndex: 0, videoCat: 'all', videoSort: 'heat', videoQuery: '', videoLimit: CURRENT_PAGE === 'videos' ? 18 : 6,
   cloudUpdatedAt: '',
   member: loadStore('vc_member_session', null),
   profile: loadStore('vc_player_profile', { handle: '', gameId: '', platform: 'PS5', avatarColor: '#F5B041', myChapter: 0 }),
@@ -448,17 +461,31 @@ function switchLoungeTab(tab) {
   Object.keys(map).forEach(k => { const el = document.getElementById(map[k]); if (el) el.hidden = (k !== tab); });
 }
 function jumpToLounge(tab, focusChat) {
-  switchLoungeTab(tab || 'chat');
   const sec = document.getElementById('lounge');
-  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (!sec) {
+    location.href = pageUrl('lounge') + '?tab=' + encodeURIComponent(tab || 'chat') + (focusChat ? '&focus=1' : '');
+    return;
+  }
+  switchLoungeTab(tab || 'chat');
+  sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   if (focusChat) setTimeout(() => { const inp = document.getElementById('chatTextInput'); if (inp) inp.focus(); }, 360);
+}
+function resolveStoredHref(rawHref) {
+  if (!rawHref) return pageUrl('mechanics');
+  if (/^https?:/.test(rawHref)) return rawHref;
+  if (rawHref.startsWith('#')) {
+    const map = { '#videos': 'videos', '#sweep': 'sweep', '#relaySection': 'sweep', '#regions': 'regions', '#chapters': 'regions', '#mechanics': 'mechanics', '#arsenal': 'arsenal', '#checklist': 'checklist', '#lounge': 'lounge' };
+    const targetPage = map[rawHref];
+    return targetPage ? pageUrl(targetPage, (rawHref === '#chapters' || rawHref === '#relaySection') ? rawHref : '') : rawHref;
+  }
+  return withBase(rawHref.replace(/^\.\.\//, '').replace(/^\.\//, ''));
 }
 function renderResumeNextBar() {
   const bar = document.getElementById('resumeNextBar'); if (!bar) return;
   const saved = loadStore('vc_next_step', null);
   if (!saved || !saved.label) { bar.hidden = true; bar.innerHTML = ''; return; }
   const en = isEn();
-  const href = saved.href || '#mechanics';
+  const href = resolveStoredHref(saved.href);
   bar.hidden = false;
   bar.innerHTML = `<div class="container resume-next-inner"><div class="resume-next-copy"><span class="pulse-tag pulse-tag-gold">${en ? 'Resume Next' : '接着上次'}</span><span>${escapeHtml(saved.label)}</span></div><div class="resume-next-actions"><a href="${escapeHtml(href)}" class="text-action-btn" style="color:var(--accent-teal); font-weight:700;">${en ? 'Open Step →' : '直达这一步 →'}</a><button type="button" class="text-action-btn" data-clear-next-step="1">${en ? 'Done / Clear' : '已完成 · 清除'}</button></div></div>`;
 }
@@ -471,7 +498,7 @@ function renderCodeVaultVerify() {
     if (detailLink) {
       const slug = detailLink.dataset.detailSlug;
       const hash = (detailLink.getAttribute('href') || '').includes('#') ? '#' + (detailLink.getAttribute('href') || '').split('#')[1] : '';
-      detailLink.setAttribute('href', `./${en ? 'en' : 'zh'}/codes/${slug}/${hash}`);
+      detailLink.setAttribute('href', withBase(`${en ? 'en' : 'zh'}/codes/${slug}/${hash}`));
       detailLink.textContent = en ? 'Full Guide →' : '完整图文详情 →';
     }
     let bar = cell.querySelector('.verify-bar');
@@ -480,8 +507,8 @@ function renderCodeVaultVerify() {
     const okN = Number(bag.like || 0), noN = Number(bag.fire || 0);
     const okAct = Boolean(state.myReactions[key + ':like']), noAct = Boolean(state.myReactions[key + ':fire']);
     const nextLbl = cell.dataset.nextLabel || (cell.querySelector('.code-vault-region') || {}).textContent || codeId;
-    const rawHref = cell.dataset.nextHref || '#mechanics';
-    const nextHref = en ? rawHref.replace('./zh/', './en/') : rawHref;
+    const rawHref = cell.dataset.nextHref || './mechanics/';
+    const nextHref = en ? rawHref.replace('zh/', 'en/') : rawHref;
     bar.innerHTML = `<button type="button" class="verify-btn tabular${okAct ? ' active-ok' : ''}" data-verify-key="${key}" data-verify-type="like">✅ ${en ? 'Works' : '仍有效'}${okN ? ' ' + okN : ''}</button><button type="button" class="verify-btn tabular${noAct ? ' active-no' : ''}" data-verify-key="${key}" data-verify-type="fire">❌ ${en ? 'Patched' : '已失效'}${noN ? ' ' + noN : ''}</button><button type="button" class="verify-btn" data-save-next-label="${escapeHtml(nextLbl)}" data-save-next-href="${escapeHtml(nextHref)}">📌 ${en ? 'Save Next' : '下次接着做'}</button>`;
   });
 }
@@ -511,12 +538,19 @@ function fallbackCopy(text, successMsg) {
 }
 
 const siteHeader = document.getElementById('siteHeader');
-window.addEventListener('scroll', () => { siteHeader.classList.toggle('scrolled', window.scrollY > 36); }, { passive: true });
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+window.addEventListener('scroll', () => {
+  if (siteHeader) siteHeader.classList.toggle('scrolled', window.scrollY > 36);
+  if (scrollTopBtn) scrollTopBtn.classList.toggle('visible', window.scrollY > 480);
+}, { passive: true });
+if (scrollTopBtn) scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 const menuToggleBtn = document.getElementById('menuToggleBtn'), mobileNav = document.getElementById('mobileNav');
-menuToggleBtn.addEventListener('click', () => { const open = mobileNav.classList.toggle('open'); menuToggleBtn.setAttribute('aria-expanded', String(open)); });
-mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mobileNav.classList.remove('open'); menuToggleBtn.setAttribute('aria-expanded', 'false'); }));
-document.getElementById('langToggleBtn').addEventListener('click', toggleLang);
-document.getElementById('mobileLangToggleBtn').addEventListener('click', () => { mobileNav.classList.remove('open'); menuToggleBtn.setAttribute('aria-expanded', 'false'); toggleLang(); });
+if (menuToggleBtn && mobileNav) {
+  menuToggleBtn.addEventListener('click', () => { const open = mobileNav.classList.toggle('open'); menuToggleBtn.setAttribute('aria-expanded', String(open)); });
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mobileNav.classList.remove('open'); menuToggleBtn.setAttribute('aria-expanded', 'false'); }));
+}
+onEl('langToggleBtn', 'click', toggleLang);
+onEl('mobileLangToggleBtn', 'click', () => { if (mobileNav) mobileNav.classList.remove('open'); if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'false'); toggleLang(); });
 
 function toggleSpoiler() {
   state.spoilerSafe = !state.spoilerSafe;
@@ -525,8 +559,8 @@ function toggleSpoiler() {
   renderMechanics(); renderChapter();
   showToast(state.spoilerSafe ? (isEn() ? EN.ui.toasts.spoilerOn : '已开启防剧透，后期章节与彩蛋已模糊') : (isEn() ? EN.ui.toasts.spoilerOff : '已切换为全玩法无限制展示'));
 }
-document.getElementById('spoilerToggle').addEventListener('click', toggleSpoiler);
-document.getElementById('mobileSpoilerToggle').addEventListener('click', toggleSpoiler);
+onEl('spoilerToggle', 'click', toggleSpoiler);
+onEl('mobileSpoilerToggle', 'click', toggleSpoiler);
 
 function getHeroCopy(s) { return (isEn() && EN.hero[s.id]) ? { ...s, ...EN.hero[s.id] } : s; }
 function getOrderedHeroSlides() {
@@ -535,46 +569,49 @@ function getOrderedHeroSlides() {
 }
 let heroAutoTimer = null;
 function renderHero() {
+  const slidesEl = document.getElementById('heroSlides'), copyEl = document.getElementById('heroCopyBlock'), rail = document.getElementById('heroFilmstrip');
+  if (!slidesEl || !copyEl || !rail) return;
   const slides = getOrderedHeroSlides();
   if (state.heroIndex >= slides.length) state.heroIndex = 0;
   const active = slides[state.heroIndex];
   const heatLabel = isEn() ? EN.ui.heatPrefix : '实时热度';
-  document.getElementById('heroSlides').innerHTML = slides.map((s, idx) => `<div class="hero-slide${idx === state.heroIndex ? ' active' : ''}"><img src="${s.image}" alt="${escapeHtml(s.title)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${s.fallback}';"></div>`).join('');
-  document.getElementById('heroCopyBlock').innerHTML = `<div class="hero-meta-line tabular">${escapeHtml(active.tag)} / ${heatLabel} ${active.heat}</div><h1 class="hero-title">${escapeHtml(active.title)}</h1><p class="hero-desc">${escapeHtml(active.desc)}</p><div class="hero-cta-row"><a href="${active.ctaHref}" class="btn-primary">${escapeHtml(active.ctaText)}</a><span class="tabular" style="font-size:var(--text-sm); color:var(--text-muted);">${state.heroIndex + 1} / ${slides.length}</span></div>`;
-  const rail = document.getElementById('heroFilmstrip');
-  rail.innerHTML = slides.map((s, idx) => `<button type="button" class="filmstrip-item${idx === state.heroIndex ? ' active' : ''}" role="tab" aria-selected="${idx === state.heroIndex}" data-slide-idx="${idx}"><img class="filmstrip-thumb" src="${s.image}" alt="${escapeHtml(s.shortTitle)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${s.fallback}';"><div class="filmstrip-caption">${escapeHtml(s.shortTitle)}</div></button>`).join('');
+  slidesEl.innerHTML = slides.map((s, idx) => `<div class="hero-slide${idx === state.heroIndex ? ' active' : ''}"><img src="${withBase(s.image)}" alt="${escapeHtml(s.title)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${s.fallback}';"></div>`).join('');
+  copyEl.innerHTML = `<div class="hero-meta-line tabular">${escapeHtml(active.tag)} / ${heatLabel} ${active.heat}</div><h1 class="hero-title">${escapeHtml(active.title)}</h1><p class="hero-desc">${escapeHtml(active.desc)}</p><div class="hero-cta-row"><a href="${escapeHtml(withBase(active.ctaHref))}" class="btn-primary">${escapeHtml(active.ctaText)}</a><span class="tabular" style="font-size:var(--text-sm); color:var(--text-muted);">${state.heroIndex + 1} / ${slides.length}</span></div>`;
+  rail.innerHTML = slides.map((s, idx) => `<button type="button" class="filmstrip-item${idx === state.heroIndex ? ' active' : ''}" role="tab" aria-selected="${idx === state.heroIndex}" data-slide-idx="${idx}"><img class="filmstrip-thumb" src="${withBase(s.image)}" alt="${escapeHtml(s.shortTitle)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${s.fallback}';"><div class="filmstrip-caption">${escapeHtml(s.shortTitle)}</div></button>`).join('');
   const activeChip = rail.querySelector('.filmstrip-item.active');
   if (activeChip && rail.scrollWidth > rail.clientWidth) {
     const targetLeft = activeChip.offsetLeft - (rail.clientWidth / 2) + (activeChip.offsetWidth / 2);
     rail.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
   }
 }
-function stepHero(delta) { state.heroIndex = (state.heroIndex + delta + HERO_SLIDES.length) % HERO_SLIDES.length; renderHero(); restartHeroAuto(); }
-function restartHeroAuto() { clearInterval(heroAutoTimer); if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; heroAutoTimer = setInterval(() => { state.heroIndex = (state.heroIndex + 1) % HERO_SLIDES.length; renderHero(); }, 6500); }
-document.getElementById('heroPrevBtn').addEventListener('click', () => stepHero(-1));
-document.getElementById('heroNextBtn').addEventListener('click', () => stepHero(1));
-document.getElementById('heroFilmstrip').addEventListener('click', (e) => { const btn = e.target.closest('[data-slide-idx]'); if (!btn) return; state.heroIndex = Number(btn.dataset.slideIdx); renderHero(); restartHeroAuto(); });
-document.getElementById('heroSortTabs').addEventListener('click', (e) => {
+function stepHero(delta) { if (!document.getElementById('heroSlides')) return; state.heroIndex = (state.heroIndex + delta + HERO_SLIDES.length) % HERO_SLIDES.length; renderHero(); restartHeroAuto(); }
+function restartHeroAuto() { clearInterval(heroAutoTimer); if (!document.getElementById('heroSlides') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; heroAutoTimer = setInterval(() => { state.heroIndex = (state.heroIndex + 1) % HERO_SLIDES.length; renderHero(); }, 6500); }
+onEl('heroPrevBtn', 'click', () => stepHero(-1));
+onEl('heroNextBtn', 'click', () => stepHero(1));
+onEl('heroFilmstrip', 'click', (e) => { const btn = e.target.closest('[data-slide-idx]'); if (!btn) return; state.heroIndex = Number(btn.dataset.slideIdx); renderHero(); restartHeroAuto(); });
+onEl('heroSortTabs', 'click', (e) => {
   const btn = e.target.closest('button[data-hero-sort]'); if (!btn) return;
   state.heroSort = btn.dataset.heroSort; state.heroIndex = 0;
   document.querySelectorAll('#heroSortTabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
   renderHero(); showToast(state.heroSort === 'heat' ? (isEn() ? EN.ui.toasts.heroHeat : '已按实时热度重排全景封面') : (isEn() ? EN.ui.toasts.heroEditorial : '已切换为官方精选顺序'));
 });
 const heroStage = document.getElementById('heroStage'); let touchStartX = 0, heroWheelLock = 0;
-heroStage.addEventListener('pointerdown', (e) => { if (!e.target.closest('button, a')) touchStartX = e.clientX; });
-heroStage.addEventListener('pointerup', (e) => { if (!touchStartX) return; const diff = e.clientX - touchStartX; touchStartX = 0; if (Math.abs(diff) > 48) stepHero(diff > 0 ? -1 : 1); });
-heroStage.addEventListener('wheel', (e) => {
-  if (e.target.closest('#heroFilmstrip')) return;
-  if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 12) {
-    e.preventDefault();
-    const now = Date.now();
-    if (now - heroWheelLock < 520) return;
-    heroWheelLock = now;
-    stepHero(e.deltaX > 0 ? 1 : -1);
-  }
-}, { passive: false });
-heroStage.addEventListener('mouseenter', () => clearInterval(heroAutoTimer));
-heroStage.addEventListener('mouseleave', restartHeroAuto);
+if (heroStage) {
+  heroStage.addEventListener('pointerdown', (e) => { if (!e.target.closest('button, a')) touchStartX = e.clientX; });
+  heroStage.addEventListener('pointerup', (e) => { if (!touchStartX) return; const diff = e.clientX - touchStartX; touchStartX = 0; if (Math.abs(diff) > 48) stepHero(diff > 0 ? -1 : 1); });
+  heroStage.addEventListener('wheel', (e) => {
+    if (e.target.closest('#heroFilmstrip')) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 12) {
+      e.preventDefault();
+      const now = Date.now();
+      if (now - heroWheelLock < 520) return;
+      heroWheelLock = now;
+      stepHero(e.deltaX > 0 ? 1 : -1);
+    }
+  }, { passive: false });
+  heroStage.addEventListener('mouseenter', () => clearInterval(heroAutoTimer));
+  heroStage.addEventListener('mouseleave', restartHeroAuto);
+}
 
 const CHAPTER_PREF_CATS = { 1: ['starter', 'weapons'], 2: ['weapons', 'easter'], 3: ['money', 'vehicles'], 4: ['money', 'vehicles'], 5: ['cheats', 'easter'] };
 const CHAPTER_SWEEP_MAP = { 1: 'leonida-keys', 2: 'port-gellhorn', 3: 'vice-city', 4: 'vice-city', 5: 'mount-kalaga' };
@@ -607,9 +644,11 @@ function getVideoCopy(v) {
 function syncDynamicVideoCounts() {
   const n = VIDEOS.length, en = isEn();
   const setText = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
-  setText('.nav-links a[href="#videos"]', en ? `${n} Videos` : `${n} 视频库`);
-  setText('#mobileNav a[href="#videos"]', en ? `${n} Top Video Guides` : `${n} 条高流量视频`);
-  setText('#videos h2', en ? `${n} Top-Viewed Video Guides (Inline Playback)` : `${n} 条高流量实战视频库（站内直接播放）`);
+  setText('.nav-links a[data-nav="videos"]', en ? `${n} Videos` : `${n} 视频库`);
+  setText('#mobileNav a[data-nav="videos"]', en ? `${n} Top Video Guides` : `${n} 条高流量视频`);
+  setText('#videos h2', en ? `${n} Top-Viewed Video Guides (Infinite Feed)` : `${n} 条高流量实战视频信息流（站内直接播放）`);
+  setText('#homeVideosTitle', en ? `Top Trending Videos (${n} in Full Feed)` : `热门实战视频快览（完整视频流共 ${n} 条）`);
+  setText('#homeOpenFeedBtn', en ? `Open Full Infinite Video Feed (${n}) →` : `进入完整无限滚动视频流（${n} 条） →`);
   setText('#videoCatTabs button[data-vcat="all"]', en ? `All ${n}` : `全部 ${n} 条`);
   setText('.footer-inner span:last-child', en ? `${n} verified video guides, 8-pin code vault & 6 Leonida regions` : `已收录 ${n} 条实测高流量视频、中英双语切换、8 组全图门禁密码速查板与 6 大区域定制视觉`);
   const statusEl = document.getElementById('videoCloudStatus');
@@ -620,44 +659,90 @@ function syncDynamicVideoCounts() {
   const searchEl = document.getElementById('globalSearchInput');
   if (searchEl) searchEl.setAttribute('placeholder', en ? `Search ${n} videos, 789987, 031462, CLEAVES, 2314, 085355, Emerus, or legendaries...` : `搜索 ${n} 条视频、789987、031462、CLEAVES、2314、085355、Emerus 或传奇武器...`);
   if (HERO_SLIDES[0]) {
-    HERO_SLIDES[0].tag = `热度榜首 / ${n} 条视频站内播放`;
-    HERO_SLIDES[0].desc = `收录 ${n} 条实测高播放视频、8 组全图门禁密码速查板、6 大区域扫荡清单与 127 传奇武器点位，主机第二屏常驻工具站。`;
-    HERO_SLIDES[0].ctaText = `浏览 ${n} 条实战视频`;
+    HERO_SLIDES[0].tag = `热度榜首 / ${n} 条视频无限流`;
+    HERO_SLIDES[0].desc = `收录 ${n} 条实测高播放视频、8 组全图门禁密码速查板、6 大区域扫荡清单与 127 传奇武器点位，每个板块独立成页、丝滑直达。`;
+    HERO_SLIDES[0].ctaText = `进入 ${n} 条视频信息流`;
   }
   if (EN && EN.hero && EN.hero['hero-1']) {
     EN.hero['hero-1'].tag = `Top Heat / ${n} Inline Videos`;
-    EN.hero['hero-1'].desc = `${n} verified top-viewed video guides, 8-pin code vault, 6 region sweep lists, and 127 legendary weapon locations built for your console second screen.`;
-    EN.hero['hero-1'].ctaText = `Browse ${n} Video Guides`;
+    EN.hero['hero-1'].desc = `${n} verified top-viewed video guides, 8-pin code vault, 6 region sweep lists, and 127 legendary weapon locations — each in its own dedicated page.`;
+    EN.hero['hero-1'].ctaText = `Open ${n} Video Feed`;
   }
+}
+function renderVideoCardHtml(raw) {
+  const en = isEn(), v = getVideoCopy(raw);
+  const cKey = 'v-' + v.id, cCount = (state.comments[cKey] || []).length;
+  const heatLbl = en ? EN.ui.videoHeatPrefix : '热度';
+  const playLbl = en ? EN.ui.cinemaPlay : '影院大屏播放';
+  const cmtLbl = en ? EN.ui.commentsBtn : '评论';
+  const shareLbl = en ? EN.ui.shareBtn : '分享';
+  const chTag = raw.chMatch ? `<span class="chapter-match-tag">${en ? 'Ch.' + state.myChapter + ' Pick' : '适配第' + state.myChapter + '章'}</span>` : '';
+  return `<article class="video-item" id="video-${v.id}"><div class="video-media-slot" id="slot-${v.id}"><button type="button" class="video-cover-btn" data-inline-play="${v.id}" aria-label="${en ? 'Play inline ' : '当前卡片直接播放 '}${escapeHtml(v.title)}"><img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="${escapeHtml(v.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/sddefault.jpg';"><span class="video-play-ring" aria-hidden="true">&#9654;</span><div class="video-overlay-bar tabular"><span class="video-heat-num">${heatLbl} ${v.heat}</span><span>${v.duration}</span></div></button></div><div class="video-meta-row tabular"><span>${escapeHtml(v.channel)} ${chTag}</span><span>${formatViews(v.views)}</span></div><button type="button" class="video-title-btn" data-play-video="${v.id}">${escapeHtml(v.title)}</button><p style="font-size:var(--text-sm); color:var(--text-muted);">${escapeHtml(v.note)}</p><div class="video-foot-row"><button type="button" class="text-action-btn" style="color:var(--accent); font-weight:700;" data-play-video="${v.id}">${playLbl}</button><div style="display:flex; gap:0.85rem;"><button type="button" class="text-action-btn" data-share-video="${v.id}">${shareLbl}</button><button type="button" class="text-action-btn tabular" data-play-video="${v.id}" data-video-cmt-count="${v.id}">${cmtLbl} (${cCount})</button></div></div></article>`;
+}
+let videoRenderedCount = 0;
+let videoInfiniteObserver = null;
+function updateInfiniteFeedFooter(fullList) {
+  const wrap = document.getElementById('videoLoadMoreWrap');
+  if (!wrap) return;
+  if (videoInfiniteObserver) { videoInfiniteObserver.disconnect(); videoInfiniteObserver = null; }
+  const en = isEn();
+  if (CURRENT_PAGE !== 'videos') {
+    wrap.innerHTML = '';
+    return;
+  }
+  if (videoRenderedCount < fullList.length) {
+    const statusText = en
+      ? `Scroll down to auto-load more · ${videoRenderedCount} / ${fullList.length} videos loaded`
+      : `继续下滑自动加载下一批视频 · 已加载 ${videoRenderedCount} / ${fullList.length} 条`;
+    const btnText = en ? `Load Next Batch Now` : `立即加载更多`;
+    wrap.innerHTML = `<div class="infinite-sentinel tabular" id="videoInfiniteSentinel"><span class="feed-pulse-dot" aria-hidden="true"></span><span>${statusText}</span></div><button type="button" class="btn-secondary tabular" id="loadMoreVideosBtn">${btnText}</button>`;
+    const btn = document.getElementById('loadMoreVideosBtn');
+    if (btn) btn.addEventListener('click', appendNextVideoBatch);
+    const sentinel = document.getElementById('videoInfiniteSentinel');
+    if (sentinel && 'IntersectionObserver' in window) {
+      videoInfiniteObserver = new IntersectionObserver((entries) => {
+        if (entries.some(entry => entry.isIntersecting)) appendNextVideoBatch();
+      }, { rootMargin: '420px 0px' });
+      videoInfiniteObserver.observe(sentinel);
+    }
+  } else {
+    const endText = en
+      ? `All ${fullList.length} verified videos loaded — back to top anytime`
+      : `已全部加载完当前筛选下的 ${fullList.length} 条实测视频`;
+    wrap.innerHTML = `<div class="infinite-sentinel tabular"><span>✓ ${endText}</span></div>`;
+  }
+}
+function appendNextVideoBatch() {
+  const grid = document.getElementById('videoGrid');
+  if (!grid || CURRENT_PAGE !== 'videos') return;
+  const fullList = getFilteredVideos();
+  if (videoRenderedCount >= fullList.length) { updateInfiniteFeedFooter(fullList); return; }
+  const batchSize = 18;
+  const nextSlice = fullList.slice(videoRenderedCount, videoRenderedCount + batchSize);
+  if (nextSlice.length) {
+    grid.insertAdjacentHTML('beforeend', nextSlice.map(renderVideoCardHtml).join(''));
+    videoRenderedCount += nextSlice.length;
+    state.videoLimit = videoRenderedCount;
+  }
+  updateInfiniteFeedFooter(fullList);
 }
 function renderVideos() {
   syncDynamicVideoCounts();
-  const fullList = getFilteredVideos();
-  const visible = fullList.slice(0, state.videoLimit);
-  const en = isEn();
   const grid = document.getElementById('videoGrid');
+  if (!grid) return;
+  const fullList = getFilteredVideos();
+  const limit = CURRENT_PAGE === 'videos' ? Math.max(18, state.videoLimit) : 6;
+  const visible = fullList.slice(0, limit);
+  const en = isEn();
   if (!visible.length) {
+    videoRenderedCount = 0;
     grid.innerHTML = `<p class="empty-state">${en ? EN.ui.noVideoMatch : '没有匹配到相关视频，试试换个关键词或切换分类。'}</p>`;
-    document.getElementById('videoLoadMoreWrap').innerHTML = '';
+    const wrap = document.getElementById('videoLoadMoreWrap'); if (wrap) wrap.innerHTML = '';
     return;
   }
-  grid.innerHTML = visible.map(raw => {
-    const v = getVideoCopy(raw);
-    const cKey = 'v-' + v.id; const cCount = (state.comments[cKey] || []).length;
-    const heatLbl = en ? EN.ui.videoHeatPrefix : '热度';
-    const playLbl = en ? EN.ui.cinemaPlay : '影院大屏播放';
-    const cmtLbl = en ? EN.ui.commentsBtn : '评论';
-    const shareLbl = en ? EN.ui.shareBtn : '分享';
-    const chTag = raw.chMatch ? `<span class="chapter-match-tag">${en ? 'Ch.' + state.myChapter + ' Pick' : '适配第' + state.myChapter + '章'}</span>` : '';
-    return `<article class="video-item" id="video-${v.id}"><div class="video-media-slot" id="slot-${v.id}"><button type="button" class="video-cover-btn" data-inline-play="${v.id}" aria-label="${en ? 'Play inline ' : '当前卡片直接播放 '}${escapeHtml(v.title)}"><img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="${escapeHtml(v.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/sddefault.jpg';"><span class="video-play-ring" aria-hidden="true">&#9654;</span><div class="video-overlay-bar tabular"><span class="video-heat-num">${heatLbl} ${v.heat}</span><span>${v.duration}</span></div></button></div><div class="video-meta-row tabular"><span>${escapeHtml(v.channel)} ${chTag}</span><span>${formatViews(v.views)}</span></div><button type="button" class="video-title-btn" data-play-video="${v.id}">${escapeHtml(v.title)}</button><p style="font-size:var(--text-sm); color:var(--text-muted);">${escapeHtml(v.note)}</p><div class="video-foot-row"><button type="button" class="text-action-btn" style="color:var(--accent); font-weight:700;" data-play-video="${v.id}">${playLbl}</button><div style="display:flex; gap:0.85rem;"><button type="button" class="text-action-btn" data-share-video="${v.id}">${shareLbl}</button><button type="button" class="text-action-btn tabular" data-play-video="${v.id}" data-video-cmt-count="${v.id}">${cmtLbl} (${cCount})</button></div></div></article>`;
-  }).join('');
-  const wrap = document.getElementById('videoLoadMoreWrap');
-  if (visible.length < fullList.length) {
-    const step = fullList.length > 100 ? 24 : 12;
-    const moreText = en ? EN.ui.loadMore(visible.length, fullList.length) : `加载更多视频（已显示 ${visible.length} / ${fullList.length}）`;
-    wrap.innerHTML = `<button type="button" class="btn-secondary tabular" id="loadMoreVideosBtn">${moreText}</button>`;
-    document.getElementById('loadMoreVideosBtn').addEventListener('click', () => { state.videoLimit += step; renderVideos(); });
-  } else { wrap.innerHTML = ''; }
+  grid.innerHTML = visible.map(renderVideoCardHtml).join('');
+  videoRenderedCount = visible.length;
+  updateInfiniteFeedFooter(fullList);
 }
 function updateVideoCommentCountsInPlace() {
   const cmtLbl = isEn() ? EN.ui.commentsBtn : '评论';
@@ -669,27 +754,31 @@ function updateVideoCommentCountsInPlace() {
 }
 const videoSearchInputEl = document.getElementById('videoSearchInput');
 if (videoSearchInputEl) {
-  videoSearchInputEl.addEventListener('input', (e) => { state.videoQuery = e.target.value; state.videoLimit = 12; renderVideos(); });
+  videoSearchInputEl.addEventListener('input', (e) => { state.videoQuery = e.target.value; state.videoLimit = 18; renderVideos(); });
 }
-document.getElementById('videoCatTabs').addEventListener('click', (e) => { const btn = e.target.closest('button[data-vcat]'); if (!btn) return; state.videoCat = btn.dataset.vcat; state.videoLimit = 12; document.querySelectorAll('#videoCatTabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn))); renderVideos(); });
-document.getElementById('videoSortSelect').addEventListener('change', (e) => { state.videoSort = e.target.value; renderVideos(); });
+onEl('videoCatTabs', 'click', (e) => { const btn = e.target.closest('button[data-vcat]'); if (!btn) return; state.videoCat = btn.dataset.vcat; state.videoLimit = 18; document.querySelectorAll('#videoCatTabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn))); renderVideos(); });
+onEl('videoSortSelect', 'change', (e) => { state.videoSort = e.target.value; state.videoLimit = 18; renderVideos(); });
 
 function renderSweep() {
+  const banner = document.getElementById('sweepBanner'), list = document.getElementById('sweepChecklist');
+  if (!banner || !list) return;
   const reg = SWEEP_DATA[state.activeSweepRegion], enReg = isEn() ? EN.sweep[state.activeSweepRegion] : null;
   const done = reg.items.filter(i => state.sweepChecked[i.id]).length, pct = Math.round((done / reg.items.length) * 100);
   const regName = enReg ? enReg.name : reg.name, regSub = enReg ? enReg.sub : reg.sub;
-  document.getElementById('sweepBanner').innerHTML = `<img src="${reg.image}" alt="${escapeHtml(regName)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${reg.fallback}';"><div class="sweep-banner-overlay"><div><div style="font-size:var(--text-sm); color:var(--accent-gold); font-weight:700;">${escapeHtml(regSub)}</div><h3 style="font-size:1.35rem;">${escapeHtml(regName)}</h3></div><div class="tabular" style="font-weight:900; font-size:1.25rem; color:var(--accent-teal);">${done} / ${reg.items.length} (${pct}%)</div></div>`;
-  document.getElementById('sweepChecklist').innerHTML = reg.items.map(item => {
+  banner.innerHTML = `<img src="${withBase(reg.image)}" alt="${escapeHtml(regName)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${reg.fallback}';"><div class="sweep-banner-overlay"><div><div style="font-size:var(--text-sm); color:var(--accent-gold); font-weight:700;">${escapeHtml(regSub)}</div><h3 style="font-size:1.35rem;">${escapeHtml(regName)}</h3></div><div class="tabular" style="font-weight:900; font-size:1.25rem; color:var(--accent-teal);">${done} / ${reg.items.length} (${pct}%)</div></div>`;
+  list.innerHTML = reg.items.map(item => {
     const checked = Boolean(state.sweepChecked[item.id]);
     const enItem = enReg && enReg.items[item.id] ? enReg.items[item.id] : item;
     return `<label class="check-row${checked ? ' done' : ''}"><div class="check-left"><input type="checkbox" class="check-box" data-sweep-id="${item.id}" ${checked ? 'checked' : ''}><div><div class="check-title">${escapeHtml(enItem.title)}</div><div class="check-sub">${escapeHtml(enItem.detail)}</div></div></div></label>`;
   }).join('');
 }
-document.getElementById('sweepRegionTabs').addEventListener('click', (e) => { const btn = e.target.closest('button[data-sweep]'); if (!btn) return; state.activeSweepRegion = btn.dataset.sweep; document.querySelectorAll('#sweepRegionTabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn))); renderSweep(); });
-document.getElementById('sweepChecklist').addEventListener('change', (e) => { const box = e.target.closest('input[data-sweep-id]'); if (!box) return; state.sweepChecked[box.dataset.sweepId] = box.checked; saveStore('vc_v7_sweep', state.sweepChecked); renderSweep(); scheduleMemberProgressSync(); });
+onEl('sweepRegionTabs', 'click', (e) => { const btn = e.target.closest('button[data-sweep]'); if (!btn) return; state.activeSweepRegion = btn.dataset.sweep; document.querySelectorAll('#sweepRegionTabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn))); renderSweep(); });
+onEl('sweepChecklist', 'change', (e) => { const box = e.target.closest('input[data-sweep-id]'); if (!box) return; state.sweepChecked[box.dataset.sweepId] = box.checked; saveStore('vc_v7_sweep', state.sweepChecked); renderSweep(); scheduleMemberProgressSync(); });
 
 function renderCalculator() {
-  const ch = Number(document.getElementById('calcChapter').value), bags = Number(document.getElementById('calcVehicle').value), loot = document.getElementById('calcLoot').value, prof = document.getElementById('calcProfile').value;
+  const chEl = document.getElementById('calcChapter'), box = document.getElementById('calcResultBox');
+  if (!chEl || !box) return;
+  const ch = Number(chEl.value), bags = Number(document.getElementById('calcVehicle').value), loot = document.getElementById('calcLoot').value, prof = document.getElementById('calcProfile').value;
   const en = isEn();
   let fence = en ? 'Yasmani (Little Cuba, top buyer for jewelry & marked bills)' : 'Yasmani（小古巴，珠宝与标记钞票出价最高）';
   let payout = '$15,000 - $25,000';
@@ -707,19 +796,21 @@ function renderCalculator() {
     else { const est = Math.round((bags / 8) * (ch >= 4 ? 205000 : 85000)); payout = en ? `~$${est.toLocaleString()} / run` : `约 $${est.toLocaleString()} / 趟`; warning = ch >= 4 ? (en ? 'Ch. 4 major vaults cap near $205,000 on an 8-bag van run. Swap car and outfit after escaping CCTV.' : '第 4 章大型金库满载 8 袋单趟封顶约 $205,000，撤离时建议换车换装避开 CCTV。') : (en ? 'Ch. 3 Jammer unlocked; safe to raid banks and payday loan shops.' : '第 3 章已解锁干扰器，可安全扫荡银行与贷款店。'); }
   } else { payout = bags === 0 ? (en ? '0 bag capacity (motorcycle)' : '无法装袋（摩托车容量 0）') : `$${(bags * 4200).toLocaleString()} - $${(bags * 6500).toLocaleString()}`; }
   const focusNote = prof === 'irredeemable' ? (en ? 'Irredeemable permanently removes Focus charge bonuses. Stock extra body armor.' : '当前档案为 Irredeemable，已永久失去聚焦充能加成，请备足防弹衣。') : (prof === 'pro' ? (en ? 'Professional builds charge L3+R3 Focus quickly with suppressed non-lethal limb shots.' : '专业路线可配合消音手枪打四肢非致命快速充满 L3+R3 聚焦条。') : (en ? 'Violent/Psycho builds charge Focus via headshots; avoid civilian kills to stay above Irredeemable.' : '狂徒路线依赖爆头充能聚焦，注意控制路人伤亡防止跌入 Irredeemable。'));
-  document.getElementById('calcResultBox').innerHTML = `<div style="font-size:var(--text-sm); color:var(--text-muted);">${en ? EN.ui.calcEstLabel : '预估单趟净收益'}</div><div class="calc-payout tabular">${escapeHtml(payout)}</div><div style="font-size:var(--text-sm);"><strong>${en ? EN.ui.calcFenceLabel + ' ' : '最优销赃去向：'}</strong>${escapeHtml(fence)}</div><div style="font-size:var(--text-sm); color:var(--accent-teal);">${escapeHtml(warning)}</div><div style="font-size:var(--text-sm); color:var(--text-muted);">${escapeHtml(focusNote)}</div>`;
+  box.innerHTML = `<div style="font-size:var(--text-sm); color:var(--text-muted);">${en ? EN.ui.calcEstLabel : '预估单趟净收益'}</div><div class="calc-payout tabular">${escapeHtml(payout)}</div><div style="font-size:var(--text-sm);"><strong>${en ? EN.ui.calcFenceLabel + ' ' : '最优销赃去向：'}</strong>${escapeHtml(fence)}</div><div style="font-size:var(--text-sm); color:var(--accent-teal);">${escapeHtml(warning)}</div><div style="font-size:var(--text-sm); color:var(--text-muted);">${escapeHtml(focusNote)}</div>`;
 }
-['calcChapter', 'calcVehicle', 'calcLoot', 'calcProfile'].forEach(id => document.getElementById(id).addEventListener('change', renderCalculator));
+['calcChapter', 'calcVehicle', 'calcLoot', 'calcProfile'].forEach(id => onEl(id, 'change', renderCalculator));
 
 function renderRegions() {
-  document.getElementById('regionGrid').innerHTML = REGIONS.map((r, idx) => {
+  const grid = document.getElementById('regionGrid'); if (!grid) return;
+  grid.innerHTML = REGIONS.map((r, idx) => {
     const item = (isEn() && EN.regions[idx]) ? { ...r, ...EN.regions[idx] } : r;
-    return `<article class="region-item"><div class="region-media"><img src="${item.image}" alt="${escapeHtml(item.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${item.fallback}';"></div><div class="region-sub">${escapeHtml(item.county)}</div><h3>${escapeHtml(item.name)}</h3><p class="region-desc">${escapeHtml(item.desc)}</p></article>`;
+    return `<article class="region-item"><div class="region-media"><img src="${withBase(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${item.fallback}';"></div><div class="region-sub">${escapeHtml(item.county)}</div><h3>${escapeHtml(item.name)}</h3><p class="region-desc">${escapeHtml(item.desc)}</p></article>`;
   }).join('');
 }
 function renderMechanics() {
+  const grid = document.getElementById('mechanicsGrid'); if (!grid) return;
   const en = isEn(), filtered = MECHANICS.filter(m => state.mechCat === 'all' || m.cat === state.mechCat);
-  document.getElementById('mechanicsGrid').innerHTML = filtered.map(raw => {
+  grid.innerHTML = filtered.map(raw => {
     const m = (en && EN.mechanics[raw.id]) ? { ...raw, ...EN.mechanics[raw.id] } : raw;
     const mask = state.spoilerSafe && m.spoiler;
     const vKey = 'verify:mech-' + m.id, bag = state.reactions[vKey] || {};
@@ -729,44 +820,48 @@ function renderMechanics() {
     return `<article class="mechanic-entry" id="mech-${m.id}"><div class="entry-meta">${escapeHtml(m.meta)}</div><h3>${escapeHtml(m.title)}</h3><p class="entry-body${mask ? ' spoiler-masked' : ''}" ${mask ? 'data-reveal="true"' : ''}>${escapeHtml(m.body)}</p><div class="entry-tip${mask ? ' spoiler-masked' : ''}" ${mask ? 'data-reveal="true"' : ''}>${escapeHtml(m.tip)}</div>${verifyHtml}</article>`;
   }).join('');
 }
-document.getElementById('mechanicsGrid').addEventListener('click', (e) => { const el = e.target.closest('[data-reveal="true"]'); if (el) el.classList.toggle('revealed'); });
-document.getElementById('mechFilterTabs').addEventListener('click', (e) => { const btn = e.target.closest('button[data-cat]'); if (!btn) return; state.mechCat = btn.dataset.cat; document.querySelectorAll('#mechFilterTabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn))); renderMechanics(); });
+onEl('mechanicsGrid', 'click', (e) => { const el = e.target.closest('[data-reveal="true"]'); if (el) el.classList.toggle('revealed'); });
+onEl('mechFilterTabs', 'click', (e) => { const btn = e.target.closest('button[data-cat]'); if (!btn) return; state.mechCat = btn.dataset.cat; document.querySelectorAll('#mechFilterTabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn))); renderMechanics(); });
 
 function renderArsenal() {
+  const wrap = document.getElementById('arsenalTableWrap'); if (!wrap) return;
   const en = isEn();
   const carH = en ? EN.ui.tableCarsHead : ['排名', '载具名称', '实测极速分', '级别定位', '获取方式与点位'];
   const wepH = en ? EN.ui.tableWeaponsHead : ['编号', '传奇武器名称', '武器类型', '获取成本', 'Port Gellhorn 精确点位与触发方式'];
-  document.getElementById('arsenalTableWrap').innerHTML = state.arsenalTab === 'cars'
+  wrap.innerHTML = state.arsenalTab === 'cars'
     ? `<table class="data-table tabular"><thead><tr>${carH.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${SUPERCARS.map((raw, idx) => { const c = (en && EN.supercars[idx]) ? { ...raw, ...EN.supercars[idx] } : raw; return `<tr id="car-${c.rank}"><td class="stat-highlight">#${c.rank}</td><td><strong>${escapeHtml(c.name)}</strong></td><td class="stat-highlight">${escapeHtml(c.speed)}</td><td>${escapeHtml(c.tier)}</td><td style="color:var(--text-muted);">${escapeHtml(c.method)}</td></tr>`; }).join('')}</tbody></table>`
     : `<table class="data-table tabular"><thead><tr>${wepH.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${LEGENDARY_WEAPONS.map((raw, idx) => { const w = (en && EN.weapons[idx]) ? { ...raw, ...EN.weapons[idx] } : raw; return `<tr id="weapon-${w.rank}"><td class="stat-highlight">#${w.rank}</td><td><strong>${escapeHtml(w.name)}</strong></td><td>${escapeHtml(w.type)}</td><td class="stat-highlight">${escapeHtml(w.cost)}</td><td style="color:var(--text-muted);">${escapeHtml(w.location)}</td></tr>`; }).join('')}</tbody></table>`;
 }
-document.getElementById('arsenalTabs').addEventListener('click', (e) => { const btn = e.target.closest('button[data-arsenal]'); if (!btn) return; state.arsenalTab = btn.dataset.arsenal; document.querySelectorAll('#arsenalTabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn))); renderArsenal(); });
+onEl('arsenalTabs', 'click', (e) => { const btn = e.target.closest('button[data-arsenal]'); if (!btn) return; state.arsenalTab = btn.dataset.arsenal; document.querySelectorAll('#arsenalTabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn))); renderArsenal(); });
 
 function renderChapter() {
+  const panel = document.getElementById('chapterPanel'); if (!panel) return;
   const en = isEn(), raw = CHAPTERS[state.activeChapter], ch = (en && EN.chapters[state.activeChapter]) ? { ...raw, ...EN.chapters[state.activeChapter] } : raw, mask = state.spoilerSafe && ch.spoiler;
   const fh = en ? EN.ui.fenceHead : ['销赃人', '高价品类', '区域 / 阶段'];
   const frows = en ? EN.ui.fenceRows : [['Yasmani', '珠宝、标记钞票', '小古巴 Little Cuba'], ['Tyrone', '违禁品 Narcotics', '莱奥尼达黑市线'], ['Moses', '指定偷盗车辆', '第 2 章 Port Gellhorn'], ['Randy', '稀缺超跑 ($30k+)', '第 3 章 罪恶都市']];
-  document.getElementById('chapterPanel').innerHTML = `<div class="chapter-detail"><h3>${escapeHtml(ch.title)}</h3><div class="chapter-metrics"><div><div class="metric-label">${en ? EN.ui.chMissionsLabel : '主线任务数'}</div><div class="metric-val tabular">${ch.missions}${en ? EN.ui.chMissionsUnit : ' 个'}</div></div><div><div class="metric-label">${en ? EN.ui.chRegionLabel : '核心区域'}</div><div class="metric-val">${escapeHtml(ch.region)}</div></div><div><div class="metric-label">${en ? EN.ui.chMoneyLabel : '阶段收益预期'}</div><div class="metric-val tabular">${escapeHtml(ch.moneyRate)}</div></div></div><p class="entry-body${mask ? ' spoiler-masked' : ''}" ${mask ? 'data-reveal="true"' : ''}>${escapeHtml(ch.summary)}</p><ul class="mission-list${mask ? ' spoiler-masked' : ''}" ${mask ? 'data-reveal="true"' : ''}>${ch.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}</ul></div><div class="money-panel"><h3>${en ? EN.ui.chStrategyTitle : '本阶段最优赚钱与销赃渠道'}</h3><p class="entry-body${mask ? ' spoiler-masked' : ''}" ${mask ? 'data-reveal="true"' : ''}>${escapeHtml(ch.moneyStrategy)}</p><table class="data-table" style="min-width:0;"><thead><tr>${fh.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${frows.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`;
+  panel.innerHTML = `<div class="chapter-detail"><h3>${escapeHtml(ch.title)}</h3><div class="chapter-metrics"><div><div class="metric-label">${en ? EN.ui.chMissionsLabel : '主线任务数'}</div><div class="metric-val tabular">${ch.missions}${en ? EN.ui.chMissionsUnit : ' 个'}</div></div><div><div class="metric-label">${en ? EN.ui.chRegionLabel : '核心区域'}</div><div class="metric-val">${escapeHtml(ch.region)}</div></div><div><div class="metric-label">${en ? EN.ui.chMoneyLabel : '阶段收益预期'}</div><div class="metric-val tabular">${escapeHtml(ch.moneyRate)}</div></div></div><p class="entry-body${mask ? ' spoiler-masked' : ''}" ${mask ? 'data-reveal="true"' : ''}>${escapeHtml(ch.summary)}</p><ul class="mission-list${mask ? ' spoiler-masked' : ''}" ${mask ? 'data-reveal="true"' : ''}>${ch.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}</ul></div><div class="money-panel"><h3>${en ? EN.ui.chStrategyTitle : '本阶段最优赚钱与销赃渠道'}</h3><p class="entry-body${mask ? ' spoiler-masked' : ''}" ${mask ? 'data-reveal="true"' : ''}>${escapeHtml(ch.moneyStrategy)}</p><table class="data-table" style="min-width:0;"><thead><tr>${fh.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${frows.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`;
 }
-document.getElementById('chapterPanel').addEventListener('click', (e) => { const el = e.target.closest('[data-reveal="true"]'); if (el) el.classList.toggle('revealed'); });
-document.getElementById('chapterTabs').addEventListener('click', (e) => { const btn = e.target.closest('button[data-ch]'); if (!btn) return; state.activeChapter = Number(btn.dataset.ch); document.querySelectorAll('#chapterTabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn))); renderChapter(); });
+onEl('chapterPanel', 'click', (e) => { const el = e.target.closest('[data-reveal="true"]'); if (el) el.classList.toggle('revealed'); });
+onEl('chapterTabs', 'click', (e) => { const btn = e.target.closest('button[data-ch]'); if (!btn) return; state.activeChapter = Number(btn.dataset.ch); document.querySelectorAll('#chapterTabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn))); renderChapter(); });
 
 function getChecklistStats() { let weight = 0, count = 0; CHECKLIST_ITEMS.forEach(item => { if (state.checklist[item.id]) { weight += item.weight; count += 1; } }); return { weight, count }; }
 function renderChecklist() {
+  const grid = document.getElementById('checklistGrid'); if (!grid) return;
   const en = isEn();
-  document.getElementById('checklistGrid').innerHTML = CHECKLIST_ITEMS.map(raw => {
+  grid.innerHTML = CHECKLIST_ITEMS.map(raw => {
     const item = (en && EN.checklist[raw.id]) ? { ...raw, ...EN.checklist[raw.id] } : raw;
     const checked = Boolean(state.checklist[item.id]);
     return `<label class="check-row${checked ? ' done' : ''}"><div class="check-left"><input type="checkbox" class="check-box" data-check-id="${item.id}" ${checked ? 'checked' : ''}><div><div class="check-title">${escapeHtml(item.title)}</div><div class="check-sub">${escapeHtml(item.sub)}</div></div></div><span class="check-weight tabular">+${item.weight}%</span></label>`;
   }).join('');
   const { weight } = getChecklistStats();
-  document.getElementById('checklistProgressBar').style.width = `${Math.min(100, weight)}%`;
-  document.getElementById('checklistSummaryText').textContent = en ? EN.ui.checklistSummary(weight.toFixed(1)) : `已完成 ${weight.toFixed(1)}%`;
+  const bar = document.getElementById('checklistProgressBar'), txt = document.getElementById('checklistSummaryText');
+  if (bar) bar.style.width = `${Math.min(100, weight)}%`;
+  if (txt) txt.textContent = en ? EN.ui.checklistSummary(weight.toFixed(1)) : `已完成 ${weight.toFixed(1)}%`;
 }
-document.getElementById('checklistGrid').addEventListener('change', (e) => { const box = e.target.closest('input[data-check-id]'); if (!box) return; state.checklist[box.dataset.checkId] = box.checked; saveStore('vc_v7_checklist', state.checklist); renderChecklist(); scheduleMemberProgressSync(); });
-document.getElementById('resetChecklistBtn').addEventListener('click', () => { state.checklist = {}; saveStore('vc_v7_checklist', state.checklist); renderChecklist(); scheduleMemberProgressSync(); showToast(isEn() ? EN.ui.toasts.checklistReset : '已重置进度'); });
+onEl('checklistGrid', 'change', (e) => { const box = e.target.closest('input[data-check-id]'); if (!box) return; state.checklist[box.dataset.checkId] = box.checked; saveStore('vc_v7_checklist', state.checklist); renderChecklist(); scheduleMemberProgressSync(); });
+onEl('resetChecklistBtn', 'click', () => { state.checklist = {}; saveStore('vc_v7_checklist', state.checklist); renderChecklist(); scheduleMemberProgressSync(); showToast(isEn() ? EN.ui.toasts.checklistReset : '已重置进度'); });
 
-document.getElementById('downloadPosterBtn').addEventListener('click', () => {
+onEl('downloadPosterBtn', 'click', () => {
   const en = isEn(), { weight, count } = getChecklistStats(), rank = document.getElementById('posterRankSelect').value, doneItems = CHECKLIST_ITEMS.filter(i => state.checklist[i.id]).slice(0, 5);
   const canvas = document.createElement('canvas'); canvas.width = 1200; canvas.height = 630; const ctx = canvas.getContext('2d');
   const grad = ctx.createLinearGradient(0, 0, 1200, 630); grad.addColorStop(0, '#090E16'); grad.addColorStop(0.55, '#131D2E'); grad.addColorStop(1, '#231624');
@@ -852,7 +947,7 @@ function renderCreatorSpotlight() {
 function getPostCopy(p) { return (isEn() && EN.defaultPosts[p.id]) ? { ...p, ...EN.defaultPosts[p.id] } : p; }
 function renderCommunity() {
   renderCreatorSpotlight();
-  const en = isEn(), list = document.getElementById('communityList');
+  const en = isEn(), list = document.getElementById('communityList'); if (!list) return;
   const filtered = state.posts
     .filter(p => (state.postCat === 'all' || p.category === state.postCat) && (!state.creatorFilter || p.author === state.creatorFilter))
     .sort((a, b) => calcPostEngagement(b) - calcPostEngagement(a));
@@ -873,8 +968,8 @@ function renderCommunity() {
     return `<article class="post-row" id="post-${p.id}"><button type="button" class="upvote-btn tabular" data-upvote="${p.id}" aria-pressed="${voted}"><span>&#9650;</span><span>${p.upvotes}</span></button><div><div class="post-meta"><span>${escapeHtml(catLabel)}</span><span>/</span><strong style="color:var(--accent-gold);">${escapeHtml(p.author)}</strong>${editorialTag}${memberTag}${platTag}${freshTag}</div><h3>${escapeHtml(p.title)}</h3><p class="post-body">${escapeHtml(p.body)}</p>${mediaHtml}<div class="post-toolbar">${renderReactionButtons('post:' + p.id)}${cinemaBtn}<button type="button" class="text-action-btn tabular" data-open-comments="${p.id}" data-comment-title="${escapeHtml(p.title)}">${en ? EN.ui.expandComments(cCount) : `展开评论 (${cCount})`}</button><button type="button" class="text-action-btn" data-share-post="${p.id}">${escapeHtml(shareLbl)}</button></div></div></article>`;
   }).join('');
 }
-document.getElementById('communityFilterTabs').addEventListener('click', (e) => { const btn = e.target.closest('button[data-post-cat]'); if (!btn) return; state.postCat = btn.dataset.postCat; document.querySelectorAll('#communityFilterTabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn))); renderCommunity(); });
-document.getElementById('communityList').addEventListener('click', (e) => {
+onEl('communityFilterTabs', 'click', (e) => { const btn = e.target.closest('button[data-post-cat]'); if (!btn) return; state.postCat = btn.dataset.postCat; document.querySelectorAll('#communityFilterTabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn))); renderCommunity(); });
+onEl('communityList', 'click', (e) => {
   const upBtn = e.target.closest('button[data-upvote]');
   if (upBtn) {
     const id = upBtn.dataset.upvote, post = state.posts.find(p => p.id === id); if (!post) return;
@@ -882,17 +977,18 @@ document.getElementById('communityList').addEventListener('click', (e) => {
     saveStore('vc_v7_upvoted', state.upvoted); saveStore('vc_v7_posts', state.posts); if (window.VICE_CLOUD && window.VICE_CLOUD.enabled) window.VICE_CLOUD.updateUpvotes(post.id, post.upvotes); renderCommunity(); updateSocialCountersAndPulse(); return;
   }
   const shBtn = e.target.closest('button[data-share-post]');
-  if (shBtn) { copyText(location.origin + location.pathname + '#post-' + shBtn.dataset.sharePost, isEn() ? EN.ui.linkCopied : '已复制该条攻略直达链接'); }
+  if (shBtn) { copyText(new URL(pageUrl('lounge', '#post-' + shBtn.dataset.sharePost), location.href).href, isEn() ? EN.ui.linkCopied : '已复制该条攻略直达链接'); }
 });
 
 function renderFriends() {
-  const en = isEn(), list = document.getElementById('friendList'), filtered = state.friends.filter(f => state.friendPlat === 'all' || f.platform === state.friendPlat);
+  const en = isEn(), list = document.getElementById('friendList'); if (!list) return;
+  const filtered = state.friends.filter(f => state.friendPlat === 'all' || f.platform === state.friendPlat);
   if (!filtered.length) { list.innerHTML = `<p class="empty-state" style="padding:1.5rem;">${en ? EN.ui.emptyFriends : '该平台暂无名片，点击“登记我的游戏名片”成为首位召集人。'}</p>`; return; }
   const inviteLbl = en ? 'Say Hi / Squad Up' : '打招呼约战';
   list.innerHTML = filtered.map(f => { const note = (en && EN.defaultFriends[f.id]) ? EN.defaultFriends[f.id] : f.note; return `<div class="friend-row"><div><div class="friend-name">${escapeHtml(f.gameId)} <span style="font-size:var(--text-sm); color:var(--accent-gold); font-weight:500;">(${escapeHtml(f.platform)})</span></div><div class="friend-detail">${escapeHtml(note)}</div></div><div class="friend-actions"><button type="button" class="btn-secondary" data-copy-id="${escapeHtml(f.gameId)}">${en ? EN.ui.copyIdBtn : '复制游戏 ID'}</button><button type="button" class="text-action-btn" style="font-weight:700;" data-invite-squad="${escapeHtml(f.gameId)}">${escapeHtml(inviteLbl)}</button></div></div>`; }).join('');
 }
-document.getElementById('friendPlatformTabs').addEventListener('click', (e) => { const btn = e.target.closest('button[data-plat]'); if (!btn) return; state.friendPlat = btn.dataset.plat; document.querySelectorAll('#friendPlatformTabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn))); renderFriends(); });
-document.getElementById('friendList').addEventListener('click', (e) => {
+onEl('friendPlatformTabs', 'click', (e) => { const btn = e.target.closest('button[data-plat]'); if (!btn) return; state.friendPlat = btn.dataset.plat; document.querySelectorAll('#friendPlatformTabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn))); renderFriends(); });
+onEl('friendList', 'click', (e) => {
   const copyBtn = e.target.closest('button[data-copy-id]'); if (copyBtn) { copyText(copyBtn.dataset.copyId, isEn() ? EN.ui.toasts.idCopied(copyBtn.dataset.copyId) : '已复制游戏 ID：' + copyBtn.dataset.copyId); return; }
   const invBtn = e.target.closest('button[data-invite-squad]');
   if (invBtn) {
@@ -918,9 +1014,10 @@ function clearReplyTarget() {
   state.replyTarget = null;
   const bar = document.getElementById('chatReplyBar'); if (bar) bar.hidden = true;
 }
-document.getElementById('cancelReplyBtn').addEventListener('click', clearReplyTarget);
+onEl('cancelReplyBtn', 'click', clearReplyTarget);
 function renderChat() {
-  const en = isEn(), box = document.getElementById('chatMessages'), baseMsgs = state.chatMessages[state.chatChannel] || [];
+  const en = isEn(), box = document.getElementById('chatMessages'); if (!box) return;
+  const baseMsgs = state.chatMessages[state.chatChannel] || [];
   const enSeed = (en && EN.defaultChat[state.chatChannel]) ? EN.defaultChat[state.chatChannel] : null;
   const msgs = baseMsgs.map((m, idx) => (enSeed && enSeed[idx] && DEFAULT_CHAT[state.chatChannel] && DEFAULT_CHAT[state.chatChannel][idx] && m.text === DEFAULT_CHAT[state.chatChannel][idx].text) ? Object.assign({}, m, enSeed[idx]) : m);
   const replyLbl = en ? 'Reply' : '回复';
@@ -934,8 +1031,8 @@ function renderChat() {
   }).join('');
   box.scrollTop = box.scrollHeight;
 }
-document.getElementById('chatChannelTabs').addEventListener('click', (e) => { const btn = e.target.closest('button[data-ch]'); if (!btn) return; state.chatChannel = btn.dataset.ch; document.querySelectorAll('#chatChannelTabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn))); clearReplyTarget(); renderChat(); updateSocialCountersAndPulse(); });
-document.getElementById('chatForm').addEventListener('submit', (e) => {
+onEl('chatChannelTabs', 'click', (e) => { const btn = e.target.closest('button[data-ch]'); if (!btn) return; state.chatChannel = btn.dataset.ch; document.querySelectorAll('#chatChannelTabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn))); clearReplyTarget(); renderChat(); updateSocialCountersAndPulse(); });
+onEl('chatForm', 'submit', (e) => {
   e.preventDefault();
   const iden = getActiveIdentity();
   const authorRaw = iden.isMember ? iden.handle : document.getElementById('chatAuthorInput').value.trim();
@@ -957,18 +1054,20 @@ document.getElementById('chatForm').addEventListener('submit', (e) => {
 const backdrop = document.getElementById('backdrop'), videoModal = document.getElementById('videoModal'), publishDrawer = document.getElementById('publishDrawer'), commentDrawer = document.getElementById('commentDrawer'), friendDrawer = document.getElementById('friendDrawer'), feedbackDrawer = document.getElementById('feedbackDrawer'), stuckDrawer = document.getElementById('stuckDrawer'), searchModal = document.getElementById('searchModal'), authModal = document.getElementById('authModal');
 function closeAllOverlays() {
   [videoModal, publishDrawer, commentDrawer, friendDrawer, feedbackDrawer, stuckDrawer, searchModal, authModal].forEach(el => { if (el) { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); } });
-  backdrop.classList.remove('open'); backdrop.setAttribute('aria-hidden', 'true');
-  document.getElementById('videoIframeWrap').innerHTML = ''; state.activeVideoId = null;
+  if (backdrop) { backdrop.classList.remove('open'); backdrop.setAttribute('aria-hidden', 'true'); }
+  const vw = document.getElementById('videoIframeWrap'); if (vw) vw.innerHTML = ''; state.activeVideoId = null;
 }
-function openOverlay(el) { closeAllOverlays(); backdrop.classList.add('open'); backdrop.setAttribute('aria-hidden', 'false'); el.classList.add('open'); el.setAttribute('aria-hidden', 'false'); }
+function openOverlay(el) { if (!el) return; closeAllOverlays(); if (backdrop) { backdrop.classList.add('open'); backdrop.setAttribute('aria-hidden', 'false'); } el.classList.add('open'); el.setAttribute('aria-hidden', 'false'); }
 function switchAuthMode(mode) {
   document.querySelectorAll('#authModeTabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.authMode === mode)));
-  document.getElementById('authRegisterForm').hidden = (mode !== 'register');
-  document.getElementById('authLoginForm').hidden = (mode !== 'login');
-  document.getElementById('authGuestForm').hidden = (mode !== 'guest');
+  const r = document.getElementById('authRegisterForm'), l = document.getElementById('authLoginForm'), g = document.getElementById('authGuestForm');
+  if (r) r.hidden = (mode !== 'register');
+  if (l) l.hidden = (mode !== 'login');
+  if (g) g.hidden = (mode !== 'guest');
 }
 function openAuthModal(defaultMode) {
   const guestView = document.getElementById('authGuestView'), memberView = document.getElementById('authMemberView');
+  if (!guestView || !memberView) return;
   if (state.member) {
     guestView.hidden = true; memberView.hidden = false;
     const { weight } = getChecklistStats();
@@ -980,23 +1079,23 @@ function openAuthModal(defaultMode) {
   }
   openOverlay(authModal);
 }
-backdrop.addEventListener('click', closeAllOverlays);
+if (backdrop) backdrop.addEventListener('click', closeAllOverlays);
 document.querySelectorAll('[data-close-drawer]').forEach(btn => btn.addEventListener('click', closeAllOverlays));
-document.getElementById('closeVideoModalBtn').addEventListener('click', closeAllOverlays);
-document.getElementById('closeAuthModalBtn').addEventListener('click', closeAllOverlays);
-document.getElementById('openPublishBtn').addEventListener('click', () => openOverlay(publishDrawer));
-document.getElementById('panelPublishBtn').addEventListener('click', () => openOverlay(publishDrawer));
-document.getElementById('dockPublishBtn').addEventListener('click', () => openOverlay(publishDrawer));
-['dockFeedbackBtn', 'footerFeedbackBtn'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('click', () => openOverlay(feedbackDrawer)); });
-document.getElementById('pulseSubmitBtn').addEventListener('click', () => openOverlay(publishDrawer));
-document.getElementById('openFriendBtn').addEventListener('click', () => openOverlay(friendDrawer));
-document.getElementById('openAccountBtn').addEventListener('click', () => openAuthModal('register'));
-document.getElementById('mobileAccountBtn').addEventListener('click', () => { mobileNav.classList.remove('open'); openAuthModal('register'); });
-document.getElementById('loungeAccountBtn').addEventListener('click', () => openAuthModal('register'));
-document.getElementById('loungeMainTabs').addEventListener('click', (e) => { const btn = e.target.closest('button[data-lounge-tab]'); if (btn) switchLoungeTab(btn.dataset.loungeTab); });
-document.getElementById('authModeTabs').addEventListener('click', (e) => { const btn = e.target.closest('button[data-auth-mode]'); if (btn) switchAuthMode(btn.dataset.authMode); });
-['pulseChatBtn', 'pulseJoinChatBtn', 'dockChatBtn'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('click', () => jumpToLounge('chat', true)); });
-document.getElementById('pulsePostBtn').addEventListener('click', () => jumpToLounge('posts', false));
+onEl('closeVideoModalBtn', 'click', closeAllOverlays);
+onEl('closeAuthModalBtn', 'click', closeAllOverlays);
+onEl('openPublishBtn', 'click', () => openOverlay(publishDrawer));
+onEl('panelPublishBtn', 'click', () => openOverlay(publishDrawer));
+onEl('dockPublishBtn', 'click', () => openOverlay(publishDrawer));
+['dockFeedbackBtn', 'footerFeedbackBtn'].forEach(id => onEl(id, 'click', () => openOverlay(feedbackDrawer)));
+onEl('pulseSubmitBtn', 'click', () => openOverlay(publishDrawer));
+onEl('openFriendBtn', 'click', () => openOverlay(friendDrawer));
+onEl('openAccountBtn', 'click', () => openAuthModal('register'));
+onEl('mobileAccountBtn', 'click', () => { if (mobileNav) mobileNav.classList.remove('open'); openAuthModal('register'); });
+onEl('loungeAccountBtn', 'click', () => openAuthModal('register'));
+onEl('loungeMainTabs', 'click', (e) => { const btn = e.target.closest('button[data-lounge-tab]'); if (btn) switchLoungeTab(btn.dataset.loungeTab); });
+onEl('authModeTabs', 'click', (e) => { const btn = e.target.closest('button[data-auth-mode]'); if (btn) switchAuthMode(btn.dataset.authMode); });
+['pulseChatBtn', 'pulseJoinChatBtn', 'dockChatBtn'].forEach(id => onEl(id, 'click', () => jumpToLounge('chat', true)));
+onEl('pulsePostBtn', 'click', () => jumpToLounge('posts', false));
 document.getElementById('authRegisterForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const u = document.getElementById('regUsername').value.trim(), pw = document.getElementById('regPassword').value, plat = document.getElementById('regPlatform').value, color = document.getElementById('regColor').value;
@@ -1057,7 +1156,7 @@ document.getElementById('logoutBtn').addEventListener('click', () => {
 const vmShareBtn = document.getElementById('vmShareBtn');
 if (vmShareBtn) vmShareBtn.addEventListener('click', () => {
   if (!state.activeVideoId) return;
-  const url = location.origin + location.pathname + '#video-' + state.activeVideoId;
+  const url = new URL(pageUrl('videos', '#video-' + state.activeVideoId), location.href).href;
   copyText(url, isEn() ? EN.ui.linkCopied : '已复制该条攻略视频直达链接');
 });
 
@@ -1164,7 +1263,7 @@ document.body.addEventListener('click', (e) => {
   const reactBtn = e.target.closest('[data-react-key]'); if (reactBtn) { toggleReaction(reactBtn.dataset.reactKey, reactBtn.dataset.reactEmoji); return; }
   const replyBtn = e.target.closest('[data-reply-author]'); if (replyBtn) { setReplyTarget(replyBtn.dataset.replyAuthor, replyBtn.dataset.replyText); return; }
   const pinBtn = e.target.closest('[data-copy-pin]'); if (pinBtn) { copyText(pinBtn.dataset.copyPin, isEn() ? EN.ui.toasts.pinCopied(pinBtn.dataset.copyPin) : '已复制密码：' + pinBtn.dataset.copyPin); return; }
-  const shareBtn = e.target.closest('[data-share-video]'); if (shareBtn) { const url = location.origin + location.pathname + '#video-' + shareBtn.dataset.shareVideo; copyText(url, isEn() ? EN.ui.linkCopied : '已复制该条攻略视频直达链接'); return; }
+  const shareBtn = e.target.closest('[data-share-video]'); if (shareBtn) { const url = new URL(pageUrl('videos', '#video-' + shareBtn.dataset.shareVideo), location.href).href; copyText(url, isEn() ? EN.ui.linkCopied : '已复制该条攻略视频直达链接'); return; }
   const inlinePostBtn = e.target.closest('[data-inline-play-post]'); if (inlinePostBtn) { playInlinePostVideo(inlinePostBtn.dataset.inlinePlayPost, inlinePostBtn.dataset.ytId); return; }
   const modalPostBtn = e.target.closest('[data-play-post-modal]'); if (modalPostBtn) { openPostVideoModal(modalPostBtn.dataset.playPostModal, modalPostBtn.dataset.ytId); return; }
   const inlineBtn = e.target.closest('[data-inline-play]'); if (inlineBtn) { playInlineVideo(inlineBtn.dataset.inlinePlay); return; }
@@ -1254,39 +1353,48 @@ document.getElementById('friendForm').addEventListener('submit', (e) => {
   e.target.reset(); applySavedProfileInputs(); closeAllOverlays(); renderFriends(); showToast(isEn() ? EN.ui.toasts.friendSaved : '已保存名片');
 });
 
-document.getElementById('exportJsonBtn').addEventListener('click', () => copyText(JSON.stringify({ project: 'VICE CODEX v8.0 (MIT)', exportedAt: new Date().toISOString(), videosCount: VIDEOS.length, posts: state.posts, friends: state.friends }, null, 2), isEn() ? EN.ui.toasts.jsonCopied : '已复制社区数据 JSON'));
-document.getElementById('sponsorActionBtn').addEventListener('click', () => copyText(isEn() ? EN.ui.sponsorCopyText : '罪城全书 VICE CODEX v8.0 商业合作：支持首页焦点轮播原生赞助位与页底主机外设/加速器导购席位，零弹窗广告。', isEn() ? EN.ui.toasts.sponsorCopied : '已复制商业合作说明'));
+onEl('exportJsonBtn', 'click', () => copyText(JSON.stringify({ project: 'VICE CODEX v8.0 (MIT)', exportedAt: new Date().toISOString(), videosCount: VIDEOS.length, posts: state.posts, friends: state.friends }, null, 2), isEn() ? EN.ui.toasts.jsonCopied : '已复制社区数据 JSON'));
+onEl('sponsorActionBtn', 'click', () => copyText(isEn() ? EN.ui.sponsorCopyText : '罪城全书 VICE CODEX v8.0 商业合作：支持首页焦点轮播原生赞助位与页底主机外设/加速器导购席位，零弹窗广告。', isEn() ? EN.ui.toasts.sponsorCopied : '已复制商业合作说明'));
 
 const globalSearchInput = document.getElementById('globalSearchInput'), searchResultsEl = document.getElementById('searchResults');
-function openSearch() { openOverlay(searchModal); renderGlobalSearch(''); setTimeout(() => globalSearchInput.focus(), 40); }
-document.getElementById('openSearchBtn').addEventListener('click', openSearch);
-document.getElementById('mobileSearchBtn').addEventListener('click', () => { mobileNav.classList.remove('open'); openSearch(); });
-document.getElementById('closeSearchBtn').addEventListener('click', closeAllOverlays);
+function openSearch() { openOverlay(searchModal); renderGlobalSearch(''); setTimeout(() => { if (globalSearchInput) globalSearchInput.focus(); }, 40); }
+onEl('openSearchBtn', 'click', openSearch);
+onEl('mobileSearchBtn', 'click', () => { if (mobileNav) mobileNav.classList.remove('open'); openSearch(); });
+onEl('closeSearchBtn', 'click', closeAllOverlays);
 
 function buildSearchIndex() {
   const en = isEn(), t = en ? EN.ui.searchTypes : { video: '站内视频', mechanic: '机制密码', car: '极速超跑', weapon: '传奇武器', post: '社区投稿' }, items = [];
   VIDEOS.forEach(raw => { const v = getVideoCopy(raw); items.push({ type: t.video, title: v.title, sub: v.channel + ' / ' + v.note, playId: v.id }); });
-  MECHANICS.forEach(raw => { const m = (en && EN.mechanics[raw.id]) ? { ...raw, ...EN.mechanics[raw.id] } : raw; items.push({ type: t.mechanic, title: m.title, sub: m.body + ' ' + m.tip, target: '#mech-' + m.id, action: () => { state.mechCat = 'all'; renderMechanics(); } }); });
-  SUPERCARS.forEach((raw, idx) => { const c = (en && EN.supercars[idx]) ? { ...raw, ...EN.supercars[idx] } : raw; items.push({ type: t.car, title: c.name + ' (' + c.speed + ')', sub: c.method, target: '#car-' + c.rank, action: () => { state.arsenalTab = 'cars'; renderArsenal(); } }); });
-  LEGENDARY_WEAPONS.forEach((raw, idx) => { const w = (en && EN.weapons[idx]) ? { ...raw, ...EN.weapons[idx] } : raw; items.push({ type: t.weapon, title: w.name, sub: w.location + ' ' + w.cost, target: '#weapon-' + w.rank, action: () => { state.arsenalTab = 'weapons'; renderArsenal(); } }); });
-  state.posts.forEach(raw => { const p = getPostCopy(raw); items.push({ type: t.post, title: p.title, sub: p.author + ' ' + p.body, target: '#post-' + p.id, action: () => { state.postCat = 'all'; renderCommunity(); } }); });
+  MECHANICS.forEach(raw => { const m = (en && EN.mechanics[raw.id]) ? { ...raw, ...EN.mechanics[raw.id] } : raw; items.push({ type: t.mechanic, title: m.title, sub: m.body + ' ' + m.tip, page: 'mechanics', target: '#mech-' + m.id, action: () => { state.mechCat = 'all'; renderMechanics(); } }); });
+  SUPERCARS.forEach((raw, idx) => { const c = (en && EN.supercars[idx]) ? { ...raw, ...EN.supercars[idx] } : raw; items.push({ type: t.car, title: c.name + ' (' + c.speed + ')', sub: c.method, page: 'arsenal', target: '#car-' + c.rank, action: () => { state.arsenalTab = 'cars'; renderArsenal(); } }); });
+  LEGENDARY_WEAPONS.forEach((raw, idx) => { const w = (en && EN.weapons[idx]) ? { ...raw, ...EN.weapons[idx] } : raw; items.push({ type: t.weapon, title: w.name, sub: w.location + ' ' + w.cost, page: 'arsenal', target: '#weapon-' + w.rank, action: () => { state.arsenalTab = 'weapons'; renderArsenal(); } }); });
+  state.posts.forEach(raw => { const p = getPostCopy(raw); items.push({ type: t.post, title: p.title, sub: p.author + ' ' + p.body, page: 'lounge', target: '#post-' + p.id, action: () => { state.postCat = 'all'; switchLoungeTab('posts'); renderCommunity(); } }); });
   return items;
 }
 function renderGlobalSearch(query) {
+  if (!searchResultsEl) return;
   const q = query.trim().toLowerCase(), index = buildSearchIndex();
   const matches = q ? index.filter(item => (item.title + ' ' + item.sub + ' ' + item.type).toLowerCase().includes(q)).slice(0, 14) : index.slice(0, 8);
   if (!matches.length) { searchResultsEl.innerHTML = `<p class="empty-state">${isEn() ? EN.ui.searchEmpty : '没有找到匹配条目。试试搜索“2314”“085355”“Emerus”“作弊码”或“汤米”。'}</p>`; return; }
   searchResultsEl.innerHTML = matches.map((m, idx) => `<div class="search-result-row" data-sr-idx="${idx}"><div><div style="font-weight:700;">${escapeHtml(m.title)}</div><div style="font-size:var(--text-sm); color:var(--text-muted);">${escapeHtml(m.sub.slice(0, 72))}</div></div><span class="search-result-type">${escapeHtml(m.type)}</span></div>`).join('');
   searchResultsEl._matches = matches;
 }
-globalSearchInput.addEventListener('input', (e) => renderGlobalSearch(e.target.value));
-searchResultsEl.addEventListener('click', (e) => {
+if (globalSearchInput) globalSearchInput.addEventListener('input', (e) => renderGlobalSearch(e.target.value));
+if (searchResultsEl) searchResultsEl.addEventListener('click', (e) => {
   const row = e.target.closest('[data-sr-idx]'); if (!row || !searchResultsEl._matches) return;
   const item = searchResultsEl._matches[Number(row.dataset.srIdx)];
   if (item.playId) { openVideoPlayer(item.playId); return; }
   closeAllOverlays();
   if (item.action) item.action();
-  setTimeout(() => { const target = document.querySelector(item.target); if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); target.classList.remove('highlight-pulse'); void target.offsetWidth; target.classList.add('highlight-pulse'); } }, 60);
+  setTimeout(() => {
+    const target = document.querySelector(item.target);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      target.classList.remove('highlight-pulse'); void target.offsetWidth; target.classList.add('highlight-pulse');
+    } else if (item.page) {
+      location.href = pageUrl(item.page, item.target);
+    }
+  }, 60);
 });
 
 document.addEventListener('keydown', (e) => {
@@ -1346,14 +1454,32 @@ async function syncCloudSocial() {
   updateSocialCountersAndPulse();
 }
 function checkHashDeepLink() {
-  const vm = (location.hash || '').match(/^#video-([A-Za-z0-9_-]{11})$/);
+  const params = new URLSearchParams(location.search);
+  const tabParam = params.get('tab');
+  if (tabParam && document.getElementById('lounge')) {
+    switchLoungeTab(tabParam);
+    if (params.get('focus') === '1') setTimeout(() => { const inp = document.getElementById('chatTextInput'); if (inp) inp.focus(); }, 200);
+  }
+  const h = location.hash || '';
+  const vm = h.match(/^#video-([A-Za-z0-9_-]{11})$/);
   if (vm && VIDEOS.some(v => v.id === vm[1])) { openVideoPlayer(vm[1]); return; }
-  const pm = (location.hash || '').match(/^#post-(.+)$/);
-  if (pm) { jumpToLounge('posts', false); }
+  if (/^#weapon-/.test(h) && document.getElementById('arsenalTabs')) {
+    state.arsenalTab = 'weapons';
+    document.querySelectorAll('#arsenalTabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.arsenal === 'weapons')));
+    renderArsenal();
+  }
+  const pm = h.match(/^#post-(.+)$/);
+  if (pm && document.getElementById('lounge')) { switchLoungeTab('posts'); }
+  if (h && h.length > 1) {
+    setTimeout(() => {
+      const el = document.querySelector(h);
+      if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.remove('highlight-pulse'); void el.offsetWidth; el.classList.add('highlight-pulse'); }
+    }, 120);
+  }
 }
 async function loadCloudVideos() {
   try {
-    const res = await fetch('./data/videos.json', { cache: 'no-cache' });
+    const res = await fetch(withBase('data/videos.json'), { cache: 'no-cache' });
     if (!res.ok) return;
     const payload = await res.json();
     if (payload.updatedAt) state.cloudUpdatedAt = payload.updatedAt;
@@ -1367,7 +1493,15 @@ async function loadCloudVideos() {
         added += 1;
       }
     });
-    if (added > 0 || state.cloudUpdatedAt) { syncDynamicVideoCounts(); renderHero(); renderVideos(); }
+    if (added > 0 || state.cloudUpdatedAt) {
+      syncDynamicVideoCounts();
+      renderHero();
+      if (CURRENT_PAGE === 'videos' && document.querySelector('#videoGrid iframe')) {
+        updateInfiniteFeedFooter(getFilteredVideos());
+      } else {
+        renderVideos();
+      }
+    }
     checkHashDeepLink();
   } catch (e) {}
 }
@@ -1456,7 +1590,7 @@ function renderRelayCard() {
   if (dEl) dEl.textContent = en ? 'Pick 3 verified stops for your session, export a spoiler-free PNG card, or send a link friends can adopt in 1 click.' : '选 3 个已核验点位排成今晚的开荒路线，一键导出无剧透 PNG 路线卡或发链接给好友复用。';
   preview.innerHTML = stops.map((sid, idx) => {
     const st = RELAY_STOPS.find(x => x.id === sid) || RELAY_STOPS[0];
-    const href = en ? st.hrefEn : st.hrefZh;
+    const href = resolveStoredHref(en ? st.hrefEn : st.hrefZh);
     return `<div class="relay-stop"><div class="relay-stop-num tabular">${en ? 'STOP 0' + (idx + 1) : '第 ' + (idx + 1) + ' 站'}</div><div class="relay-stop-title">${escapeHtml(en ? st.en : st.zh)}</div><div class="relay-stop-sub">${escapeHtml(en ? st.regionEn : st.regionZh)}</div><a href="${escapeHtml(href)}" class="text-action-btn" style="margin-top:0.25rem;">${en ? 'Open Stop →' : '查看点位 →'}</a></div>`;
   }).join('');
 }
@@ -1530,5 +1664,5 @@ function initRelayRoute() {
   const posterBtn = document.getElementById('relayPosterBtn'); if (posterBtn) posterBtn.addEventListener('click', downloadRelayPosterPng);
 }
 
-renderAll(); initRelayRoute(); applySavedProfileInputs(); restartHeroAuto(); loadCloudVideos(); syncCloudSocial();
+renderAll(); initRelayRoute(); applySavedProfileInputs(); checkHashDeepLink(); restartHeroAuto(); loadCloudVideos(); syncCloudSocial();
 if (window.VICE_CLOUD && window.VICE_CLOUD.enabled) setInterval(syncCloudSocial, 20000);

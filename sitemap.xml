@@ -1,31 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://vice-codex.ghostmss86.workers.dev/</loc>
-    <lastmod>2026-11-28</lastmod>
-  </url>
-  <url>
-    <loc>https://vice-codex.ghostmss86.workers.dev/zh/codes/black-eagle-warehouse/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vice-codex.ghostmss86.workers.dev/zh/codes/black-eagle-warehouse/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vice-codex.ghostmss86.workers.dev/en/codes/black-eagle-warehouse/"/>
-  </url>
-  <url>
-    <loc>https://vice-codex.ghostmss86.workers.dev/en/codes/black-eagle-warehouse/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vice-codex.ghostmss86.workers.dev/zh/codes/black-eagle-warehouse/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vice-codex.ghostmss86.workers.dev/en/codes/black-eagle-warehouse/"/>
-  </url>
-  <url>
-    <loc>https://vice-codex.ghostmss86.workers.dev/zh/codes/pelican-valley/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vice-codex.ghostmss86.workers.dev/zh/codes/pelican-valley/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vice-codex.ghostmss86.workers.dev/en/codes/pelican-valley/"/>
-  </url>
-  <url>
-    <loc>https://vice-codex.ghostmss86.workers.dev/en/codes/pelican-valley/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vice-codex.ghostmss86.workers.dev/zh/codes/pelican-valley/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vice-codex.ghostmss86.workers.dev/en/codes/pelican-valley/"/>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://vice-codex.ghostmss86.workers.dev/</loc><lastmod>2026-11-28</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://vice-codex.ghostmss86.workers.dev/videos/</loc><lastmod>2026-11-28</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>
+  <url><loc>https://vice-codex.ghostmss86.workers.dev/mechanics/</loc><lastmod>2026-11-28</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>
+  <url><loc>https://vice-codex.ghostmss86.workers.dev/sweep/</loc><lastmod>2026-11-28</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://vice-codex.ghostmss86.workers.dev/regions/</loc><lastmod>2026-11-28</lastmod><changefreq>daily</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vice-codex.ghostmss86.workers.dev/arsenal/</loc><lastmod>2026-11-28</lastmod><changefreq>daily</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vice-codex.ghostmss86.workers.dev/checklist/</loc><lastmod>2026-11-28</lastmod><changefreq>daily</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vice-codex.ghostmss86.workers.dev/lounge/</loc><lastmod>2026-11-28</lastmod><changefreq>daily</changefreq><priority>0.85</priority></url>
+  <url><loc>https://vice-codex.ghostmss86.workers.dev/zh/codes/black-eagle-warehouse/</loc><lastmod>2026-11-28</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://vice-codex.ghostmss86.workers.dev/en/codes/black-eagle-warehouse/</loc><lastmod>2026-11-28</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://vice-codex.ghostmss86.workers.dev/zh/codes/pelican-valley/</loc><lastmod>2026-11-28</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://vice-codex.ghostmss86.workers.dev/en/codes/pelican-valley/</loc><lastmod>2026-11-28</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
 </urlset>
