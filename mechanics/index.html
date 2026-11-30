@@ -43,7 +43,77 @@
 <body data-page="mechanics" data-base="..">
   <header class="site-header solid-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="../" class="brand-wordmark">罪城全书 <span>VICE CODEX</span></a>
+      <div class="brand-menu-wrap">
+        <button type="button" class="brand-wordmark brand-menu-btn" id="brandMenuBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="brandMenuPanel">
+          <span class="brand-title-text">罪城全书</span>
+          <span class="brand-sub-text">VICE CODEX</span>
+          <span class="brand-menu-caret" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="brand-menu-panel" id="brandMenuPanel" role="menu" aria-label="快速跳转独立板块" hidden>
+          <div class="brand-menu-head">
+            <strong id="brandMenuHeadText">快速直达全部独立板块页面</strong>
+            <span class="tabular" id="brandMenuHintText">共 8 个独立页面</span>
+          </div>
+          <div class="brand-menu-grid">
+            <a href="../" class="brand-menu-item" role="menuitem" data-bmenu="home">
+              <span class="brand-menu-num tabular">00</span>
+              <span class="brand-menu-copy">
+                <span class="brand-menu-title-row"><span class="brand-menu-title">首页 · 无限视频流</span></span>
+                <span class="brand-menu-desc">全景封面轮播 + 完整视频信息流</span>
+              </span>
+            </a>
+            <a href="../videos/" class="brand-menu-item" role="menuitem" data-bmenu="videos">
+              <span class="brand-menu-num tabular">01</span>
+              <span class="brand-menu-copy">
+                <span class="brand-menu-title-row"><span class="brand-menu-title">视频库（纯无限流）</span></span>
+                <span class="brand-menu-desc">站内原位播放，下滑自动加载全部视频</span>
+              </span>
+            </a>
+            <a href="../sweep/" class="brand-menu-item" role="menuitem" data-bmenu="sweep">
+              <span class="brand-menu-num tabular">02</span>
+              <span class="brand-menu-copy">
+                <span class="brand-menu-title-row"><span class="brand-menu-title">第二屏工具工作台</span></span>
+                <span class="brand-menu-desc">区域扫荡清单、劫案计算器与三站接力</span>
+              </span>
+            </a>
+            <a href="../regions/" class="brand-menu-item" role="menuitem" data-bmenu="regions">
+              <span class="brand-menu-num tabular">03</span>
+              <span class="brand-menu-copy">
+                <span class="brand-menu-title-row"><span class="brand-menu-title">六大区域与五大章节</span></span>
+                <span class="brand-menu-desc">莱奥尼达全景图鉴与 91 任务避坑路线</span>
+              </span>
+            </a>
+            <a href="../mechanics/" class="brand-menu-item active" role="menuitem" data-bmenu="mechanics" aria-current="page">
+              <span class="brand-menu-num tabular">04</span>
+              <span class="brand-menu-copy">
+                <span class="brand-menu-title-row"><span class="brand-menu-title">机制与 8 组门禁密码</span><span class="brand-menu-badge">当前</span></span>
+                <span class="brand-menu-desc">全图固定密码一键复制 + 核心机制速查</span>
+              </span>
+            </a>
+            <a href="../arsenal/" class="brand-menu-item" role="menuitem" data-bmenu="arsenal">
+              <span class="brand-menu-num tabular">05</span>
+              <span class="brand-menu-copy">
+                <span class="brand-menu-title-row"><span class="brand-menu-title">超跑与 127 传奇武器</span></span>
+                <span class="brand-menu-desc">极速超跑 Top 8 与传奇武器精确点位</span>
+              </span>
+            </a>
+            <a href="../checklist/" class="brand-menu-item" role="menuitem" data-bmenu="checklist">
+              <span class="brand-menu-num tabular">06</span>
+              <span class="brand-menu-copy">
+                <span class="brand-menu-title-row"><span class="brand-menu-title">100% 奖杯与战绩卡</span></span>
+                <span class="brand-menu-desc">权重勾选追踪 + 一键导出 PNG 海报</span>
+              </span>
+            </a>
+            <a href="../lounge/" class="brand-menu-item brand-menu-social" role="menuitem" data-bmenu="lounge">
+              <span class="brand-menu-num tabular">07</span>
+              <span class="brand-menu-copy">
+                <span class="brand-menu-title-row"><span class="brand-menu-title">社交聊天与攻略广场</span></span>
+                <span class="brand-menu-desc">实时聊天室、玩家投稿与车队交友墙</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
       <nav aria-label="主导航">
         <ul class="nav-links">
           <li><a href="../videos/" data-nav="videos">70 视频库</a></li>

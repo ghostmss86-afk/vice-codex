@@ -362,11 +362,45 @@ function applyStaticI18n() {
   document.title = en ? EN.meta.title : ZH_META.title;
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) metaDesc.content = en ? EN.meta.description : ZH_META.description;
-  const brandEl = document.querySelector('.brand-wordmark');
-  if (brandEl) {
-    if (!brandEl.dataset.zhHtml) brandEl.dataset.zhHtml = brandEl.innerHTML;
-    brandEl.innerHTML = en ? 'VICE CODEX <span>GTA 6 HUB</span>' : brandEl.dataset.zhHtml;
+  const brandTitle = document.querySelector('.brand-title-text');
+  const brandSub = document.querySelector('.brand-sub-text');
+  if (brandTitle) {
+    if (!brandTitle.dataset.zh) brandTitle.dataset.zh = brandTitle.textContent;
+    brandTitle.textContent = en ? 'VICE CODEX' : brandTitle.dataset.zh;
   }
+  if (brandSub) {
+    if (!brandSub.dataset.zh) brandSub.dataset.zh = brandSub.textContent;
+    brandSub.textContent = en ? 'GTA 6 HUB' : brandSub.dataset.zh;
+  }
+  const bMenuHead = document.getElementById('brandMenuHeadText');
+  if (bMenuHead) bMenuHead.textContent = en ? 'Jump to Any Independent Section' : '快速直达全部独立板块页面';
+  const bMenuHint = document.getElementById('brandMenuHintText');
+  if (bMenuHint) bMenuHint.textContent = en ? '8 Dedicated Pages' : '共 8 个独立页面';
+  const BRAND_MENU_EN = {
+    home: ['Home · Video Feed', 'Hero carousel + full infinite video stream'],
+    videos: ['Video Library', 'Pure infinite-scroll feed, inline playback'],
+    sweep: ['2nd Screen Tools', 'Region sweep, heist calculator & 3-stop relay'],
+    regions: ['6 Regions & Chapters', 'Leonida map showcase & 5-chapter guide'],
+    mechanics: ['Codes & Mechanics', '8 fixed keypad/safe pins + core systems'],
+    arsenal: ['Supercars & Weapons', 'Top 8 supercars & 127 legendary weapons'],
+    checklist: ['100% Trophy Card', 'Weighted checklist + PNG poster export'],
+    lounge: ['Social & Chat Lounge', 'Live chat, guides square & squad cards']
+  };
+  document.querySelectorAll('#brandMenuPanel .brand-menu-item[data-bmenu]').forEach(item => {
+    const key = item.dataset.bmenu;
+    const tEl = item.querySelector('.brand-menu-title');
+    const dEl = item.querySelector('.brand-menu-desc');
+    const bEl = item.querySelector('.brand-menu-badge');
+    if (tEl) {
+      if (!tEl.dataset.zh) tEl.dataset.zh = tEl.textContent;
+      tEl.textContent = (en && BRAND_MENU_EN[key]) ? BRAND_MENU_EN[key][0] : tEl.dataset.zh;
+    }
+    if (dEl) {
+      if (!dEl.dataset.zh) dEl.dataset.zh = dEl.textContent;
+      dEl.textContent = (en && BRAND_MENU_EN[key]) ? BRAND_MENU_EN[key][1] : dEl.dataset.zh;
+    }
+    if (bEl) bEl.textContent = en ? 'HERE' : '当前';
+  });
   const btnMap = {
     '#openSearchBtn': en ? EN.ui.searchBtn : null,
     '#openPublishBtn': en ? EN.ui.publishBtn : null,
@@ -545,9 +579,30 @@ window.addEventListener('scroll', () => {
   if (scrollTopBtn) scrollTopBtn.classList.toggle('visible', window.scrollY > 480);
 }, { passive: true });
 if (scrollTopBtn) scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+const brandMenuBtn = document.getElementById('brandMenuBtn'), brandMenuPanel = document.getElementById('brandMenuPanel');
+function closeBrandMenu() {
+  if (!brandMenuBtn || !brandMenuPanel) return;
+  brandMenuPanel.hidden = true;
+  brandMenuBtn.setAttribute('aria-expanded', 'false');
+}
+if (brandMenuBtn && brandMenuPanel) {
+  brandMenuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = brandMenuPanel.hidden;
+    if (mobileNav && mobileNav.classList.contains('open')) {
+      mobileNav.classList.remove('open');
+      if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'false');
+    }
+    brandMenuPanel.hidden = !willOpen;
+    brandMenuBtn.setAttribute('aria-expanded', String(willOpen));
+  });
+  document.addEventListener('click', (e) => {
+    if (!brandMenuPanel.hidden && !e.target.closest('.brand-menu-wrap')) closeBrandMenu();
+  });
+}
 const menuToggleBtn = document.getElementById('menuToggleBtn'), mobileNav = document.getElementById('mobileNav');
 if (menuToggleBtn && mobileNav) {
-  menuToggleBtn.addEventListener('click', () => { const open = mobileNav.classList.toggle('open'); menuToggleBtn.setAttribute('aria-expanded', String(open)); });
+  menuToggleBtn.addEventListener('click', () => { closeBrandMenu(); const open = mobileNav.classList.toggle('open'); menuToggleBtn.setAttribute('aria-expanded', String(open)); });
   mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mobileNav.classList.remove('open'); menuToggleBtn.setAttribute('aria-expanded', 'false'); }));
 }
 onEl('langToggleBtn', 'click', toggleLang);
@@ -1054,6 +1109,7 @@ onEl('chatForm', 'submit', (e) => {
 
 const backdrop = document.getElementById('backdrop'), videoModal = document.getElementById('videoModal'), publishDrawer = document.getElementById('publishDrawer'), commentDrawer = document.getElementById('commentDrawer'), friendDrawer = document.getElementById('friendDrawer'), feedbackDrawer = document.getElementById('feedbackDrawer'), stuckDrawer = document.getElementById('stuckDrawer'), searchModal = document.getElementById('searchModal'), authModal = document.getElementById('authModal');
 function closeAllOverlays() {
+  closeBrandMenu();
   [videoModal, publishDrawer, commentDrawer, friendDrawer, feedbackDrawer, stuckDrawer, searchModal, authModal].forEach(el => { if (el) { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); } });
   if (backdrop) { backdrop.classList.remove('open'); backdrop.setAttribute('aria-hidden', 'true'); }
   const vw = document.getElementById('videoIframeWrap'); if (vw) vw.innerHTML = ''; state.activeVideoId = null;

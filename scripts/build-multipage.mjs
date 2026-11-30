@@ -48,9 +48,28 @@ const NAV_ITEMS = [
   { key: 'lounge', label: '社交聊天', mobileLabel: '社交聊天与交友大厅', isSocial: true }
 ];
 
+const BRAND_MENU_ITEMS = [
+  { key: 'home', num: '00', title: '首页 · 无限视频流', desc: '全景封面轮播 + 完整视频信息流' },
+  { key: 'videos', num: '01', title: '视频库（纯无限流）', desc: '站内原位播放，下滑自动加载全部视频' },
+  { key: 'sweep', num: '02', title: '第二屏工具工作台', desc: '区域扫荡清单、劫案计算器与三站接力' },
+  { key: 'regions', num: '03', title: '六大区域与五大章节', desc: '莱奥尼达全景图鉴与 91 任务避坑路线' },
+  { key: 'mechanics', num: '04', title: '机制与 8 组门禁密码', desc: '全图固定密码一键复制 + 核心机制速查' },
+  { key: 'arsenal', num: '05', title: '超跑与 127 传奇武器', desc: '极速超跑 Top 8 与传奇武器精确点位' },
+  { key: 'checklist', num: '06', title: '100% 奖杯与战绩卡', desc: '权重勾选追踪 + 一键导出 PNG 海报' },
+  { key: 'lounge', num: '07', title: '社交聊天与攻略广场', desc: '实时聊天室、玩家投稿与车队交友墙', isSocial: true }
+];
+
 function buildHeader(pageKey, base) {
   const hrefFor = (k) => (k === 'home' ? (base === '.' ? './' : '../') : `${base}/${k}/`);
   const headerClass = pageKey === 'home' ? 'site-header' : 'site-header solid-header';
+  const brandItems = BRAND_MENU_ITEMS.map(it => {
+    const active = it.key === pageKey;
+    const cls = ['brand-menu-item', it.isSocial ? 'brand-menu-social' : '', active ? 'active' : ''].filter(Boolean).join(' ');
+    const aria = active ? ' aria-current="page"' : '';
+    const badge = active ? '<span class="brand-menu-badge">当前</span>' : '';
+    return `            <a href="${hrefFor(it.key)}" class="${cls}" role="menuitem" data-bmenu="${it.key}"${aria}>\n              <span class="brand-menu-num tabular">${it.num}</span>\n              <span class="brand-menu-copy">\n                <span class="brand-menu-title-row"><span class="brand-menu-title">${it.title}</span>${badge}</span>\n                <span class="brand-menu-desc">${it.desc}</span>\n              </span>\n            </a>`;
+  }).join('\n');
+
   const navLis = NAV_ITEMS.map(item => {
     const cls = [item.isSocial ? 'nav-link-social' : '', pageKey === item.key ? 'active' : ''].filter(Boolean).join(' ');
     const attr = cls ? ` class="${cls}"` : '';
@@ -67,7 +86,22 @@ function buildHeader(pageKey, base) {
 
   return `  <header class="${headerClass}" id="siteHeader">
     <div class="container header-inner">
-      <a href="${hrefFor('home')}" class="brand-wordmark">罪城全书 <span>VICE CODEX</span></a>
+      <div class="brand-menu-wrap">
+        <button type="button" class="brand-wordmark brand-menu-btn" id="brandMenuBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="brandMenuPanel">
+          <span class="brand-title-text">罪城全书</span>
+          <span class="brand-sub-text">VICE CODEX</span>
+          <span class="brand-menu-caret" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="brand-menu-panel" id="brandMenuPanel" role="menu" aria-label="快速跳转独立板块" hidden>
+          <div class="brand-menu-head">
+            <strong id="brandMenuHeadText">快速直达全部独立板块页面</strong>
+            <span class="tabular" id="brandMenuHintText">共 8 个独立页面</span>
+          </div>
+          <div class="brand-menu-grid">
+${brandItems}
+          </div>
+        </div>
+      </div>
       <nav aria-label="主导航">
         <ul class="nav-links">
 ${navLis}
